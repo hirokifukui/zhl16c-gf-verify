@@ -1,0 +1,28 @@
+# slow_region.py output
+
+| GF_low | endpoint-only Hmin | certified Hmin | binding |
+|---:|---:|---|---|
+| 0.19 | — | infeasible: the 6 m endpoint (u = 0) needs more than GF_low (compartment 16) | — |
+| 0.1995 | 0.8965777262 | 0.90886052099979 < Hmin <= 0.90886052099980 | interior: compartment 16 at 294.1795 min into the last ascent |
+| 0.2 | 0.8965777262 | 0.90802770563098 < Hmin <= 0.90802770563099 | interior: compartment 16 at 306.1040 min into the last ascent |
+| 0.2025 | 0.8965777262 | 0.90454585989682 < Hmin <= 0.90454585989683 | interior: compartment 16 at 363.8228 min into the last ascent |
+| 0.205 | 0.8965777262 | 0.90193508276464 < Hmin <= 0.90193508276465 | interior: compartment 16 at 420.1172 min into the last ascent |
+| 0.2075 | 0.8965777262 | 0.89996879764781 < Hmin <= 0.89996879764782 | interior: compartment 16 at 476.9175 min into the last ascent |
+| 0.21 | 0.8965777262 | 0.89851367390000 < Hmin <= 0.89851367390001 | interior: compartment 16 at 536.1858 min into the last ascent |
+| 0.2125 | 0.8965777262 | 0.89748781757521 < Hmin <= 0.89748781757522 | interior: compartment 16 at 600.7106 min into the last ascent |
+| 0.215 | 0.8965777262 | 0.89684496565020 < Hmin <= 0.89684496565021 | interior: compartment 16 at 676.1229 min into the last ascent |
+| 0.2175 | 0.8965777262 | 0.89658050436050 < Hmin <= 0.89658050436051 | interior: compartment 16 at 783.3225 min into the last ascent |
+| 0.22 | 0.8965777262 | 0.89657772615869 <= Hmin <= 0.89657772615870 | endpoint (surfacing): Hmin = g* |
+| 0.25 | 0.8965777262 | 0.89657772615869 <= Hmin <= 0.89657772615870 | endpoint (surfacing): Hmin = g* |
+| 0.5 | 0.8965777262 | 0.89657772615869 <= Hmin <= 0.89657772615870 | endpoint (surfacing): Hmin = g* |
+| 0.95 | 0.9500000000 | Hmin = GF_low = 0.95 | H = L (domain bound) |
+
+g* of the plan (constant GF) = 0.896577726159.
+
+Second differences H(L-d) - 2H(L) + H(L+d), lower bound from outward ends:
+0.2, 0.2025, 0.205: > 8.710e-04
+0.2025, 0.205, 0.2075: > 6.444e-04
+0.205, 0.2075, 0.21: > 5.111e-04
+0.2, 0.205, 0.21: > 2.671e-03
+
+The binding time reaches surfacing at GF_low = 0.217756296543 (slow_curvature.py); above it Hmin = g* up to GF_low = g*, and Hmin = GF_low beyond.

@@ -1,0 +1,21 @@
+{
+ "1": {
+  "excluded_by_15_50": 43,
+  "smallest_15_50_gap_lower_bound": 0.07471566071226327,
+  "others": [],
+  "not_excluded": []
+ },
+ "2": {
+  "excluded_by_15_50": 42,
+  "smallest_15_50_gap_lower_bound": 0.022563079834738348,
+  "others": [
+   [
+    "UEMIS SDA",
+    20,
+    50,
+    0.0014565440955740543
+   ]
+  ],
+  "not_excluded": []
+ }
+}

@@ -1,0 +1,5 @@
+witness GF_low 0.3: anchor 9.0 m, stops [[3.0, 11.0]], total 11.0, verify True
+witness GF_low 0.35: anchor 6.0 m, stops [[6.0, 2.0], [3.0, 10.0]], total 12.0, verify True
+stop_res 1.0: {'plans': 3024, 'pairs': 2772, 'reversals': 85, 'anchor_shallower': 85}
+stop_res 0.1: {'plans': 3024, 'pairs': 2772, 'reversals': 204, 'anchor_shallower': 204}
+reversal pairs at both resolutions: 85 | 1-min only: 0 | 0.1-min only: 119

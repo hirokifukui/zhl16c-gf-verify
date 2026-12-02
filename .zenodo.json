@@ -1,0 +1,39 @@
+{
+  "title": "zhl16c-gf-verify: code, Lean proofs and data",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "language": "eng",
+  "creators": [
+    {
+      "name": "Fukui, Hiroki",
+      "orcid": "0009-0008-7122-522X",
+      "affiliation": "Research Institute of Criminal Psychiatry / Sex Offender Medical Center, Tokyo, Japan; Department of Neuropsychiatry, Kyoto University"
+    }
+  ],
+  "description": "<p>Companion archive of H. Fukui, <em>Do dive planners keep their own gradient factors? An audit of four open-source decompression codes with Lean-proved scoring</em> (2026, submitted). It contains everything behind the paper's numbers, tables and figures.</p><ul><li><b>audit/</b>: drivers, observation builds and one-location comparison builds for dive-deco, OSTC4, hwOS and Subsurface at pinned commits (the planners are cloned at those commits, not redistributed); scoring on a 720-profile grid; impact analyses; a conformance test that any planner can be checked with; committed outputs. <code>audit/run_all.sh</code> rebuilds dive-deco, OSTC4 and hwOS and recomputes every score and analysis; Subsurface is rebuilt with <code>WITH_SUBSURFACE=1</code>, otherwise its saved schedules are reused.</li><li><b>lean/</b>, <b>lean_logs/</b>: Lean 4 and Mathlib development (16 modules, 110 audited declarations using only propext, Classical.choice and Quot.sound), clean-build log, axiom audit and source checksums.</li><li><b>scripts/</b>: reference planner and certified interval-arithmetic scorer for Bühlmann ZHL-16C with gradient factors; analyses of chamber data, NDL tables, executed original programs and reconstructions.</li><li><b>paper/</b>, <b>figures/</b>, <b>supplement/</b>: manuscript, Tables 1–5, Figures 1–4, Supplementary Files S1–S7, and a script that checks every quoted number against the outputs.</li></ul><p><b>Scope.</b> Verdicts concern the stated model (ZHL-16C with gradient factors), not physiological safety. Audit results are for the pinned commits run on a host computer; they make no claim about any released firmware, device or graphical program. Nothing here is a dive-planning tool.</p><p><b>Licences apply per directory</b> (README.md and NOTICE): the author's code MIT; the OSTC4 and hwOS harnesses and patches GPL-3.0-or-later; the Subsurface driver and patches GPL-2.0-only; the author's text, figures and outputs CC BY 4.0; third-party material keeps its own terms. These licences are not alternatives.</p>",
+  "license": "other-open",
+  "keywords": [
+    "decompression",
+    "Bühlmann ZHL-16C",
+    "Buhlmann",
+    "ZHL-16C",
+    "gradient factors",
+    "dive computer",
+    "software audit",
+    "conformance testing",
+    "formal verification",
+    "Lean 4",
+    "Mathlib",
+    "interval arithmetic",
+    "reproducibility"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/hirokifukui/zhl16c-gf-verify/tree/v1.0.0",
+      "relation": "isSupplementTo",
+      "resource_type": "software",
+      "scheme": "url"
+    }
+  ],
+  "notes": "Version 1.0.0 is the first public release. The arXiv preprint and the journal article will be linked as related identifiers when their identifiers exist."
+}

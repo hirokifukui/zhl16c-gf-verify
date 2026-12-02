@@ -1,0 +1,60 @@
+PASS boundary: nearest binary64 lies below the true lower end
+PASS boundary: outward upper float >= true upper end  [0.5495183518965975]
+PASS boundary: complies at L=H=outward upper float
+PASS boundary: violates at L=H=nearest binary64
+PASS boundary: unique witness  [2]
+PASS boundary: rate condition holds on the ascent
+PASS counterexample: verdict violate (interior)  [violate; rate condition fails on segment 4 (6->0 m) for compartments [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]; interior check: violate (compartment 16) at 400.000000 min into the piece]
+PASS counterexample: g* = 0.8965777262 (c16, surfacing)
+PASS no anchor: g* = 0.4353522591
+PASS no anchor: complies with 40/85
+PASS no anchor: Hmin = g* (> L)
+PASS no anchor: Hmin = L when L > g*
+PASS L > H rejected
+PASS L < 0 rejected
+PASS zero floor: g* = 0, no witness, flagged  [every endpoint required GF is negative: g* = 0 is the zero floor, attained by no compartment]
+PASS fmt_up never below the value
+PASS fmt_down never above the value
+PASS slow region: H=0.90 -> violate  [violate]
+PASS slow region: H=0.90802 -> violate  [violate]
+PASS slow region: H=0.90803 -> comply  [comply]
+PASS slow region: H=0.90802770563098 -> violate  [violate]
+PASS slow region: H=0.90802770563100 -> comply  [comply]
+PASS slow region: just below Hmin the certified violation is compartment 16 near 306.1 min  [306.1039]
+PASS slow region: Hmin bracket inside (0.90802770563098, 0.90802770563100)  [0.9080277056309862..0.9080277056309948]
+PASS slow region: endpoint-only value 0.8965777262 is only a lower bound (rate condition fails)
+PASS exit: 24-digit outward bounds bracket the value  [0.549518351896597462412282..0.549518351896597462412283]
+PASS exit: reloaded upper bound complies, reloaded lower bound violates
+PASS u = 0 endpoint needs more than L: infeasible  [[{'seg': 3, 'depth_m': 6.0, 'compartment': 16}]]
+PASS precision limit: a boundary closer than the working precision is undetermined  [undetermined]
+PASS unseparated witnesses are reported, not guessed  [19 candidates not separated at 3 digits]
+PASS pressure map restored
+PASS spelling invariance, 800-min plan (rational vs decimal strings, anchor '+6.0')  [violate/violate]
+PASS spelling invariance, 20-m plan (integers vs str())  [comply/comply]
+PASS floor case: returned upper end >= L and complies  [1/5 comply]
+PASS bracket meets a 1e-21 tolerance when status is ok  [ok width 5.11e-22]
+PASS fast branch: status ok implies width <= 1e-75 (else undetermined)  [ok width 1.44e-78]
+PASS fast branch: returned upper end never violates at default precision
+PASS fast branch: working precision restored
+PASS fast branch: upper end complies when replayed at the returned precision  [dps 80]
+PASS outward print: fmt_down <= lower end and fmt_up >= upper end
+PASS closed sets: one-point contact is non-empty, a gap is empty  [yes/no]
+PASS negative segment duration rejected
+PASS invalid plan rejected by all four public functions: negative duration  [[True, True, True, True]]
+PASS invalid plan rejected by all four public functions: stay that changes depth  [[True, True, True, True]]
+PASS invalid plan rejected by all four public functions: stop that changes depth  [[True, True, True, True]]
+PASS invalid plan rejected by all four public functions: unknown kind  [[True, True, True, True]]
+PASS invalid plan rejected by all four public functions: discontinuous plan  [[True, True, True, True]]
+PASS instantaneous descent and zero bottom time remain valid
+PASS bisection branch at L=0.20: status ok, dps returned, upper end complies  [ok/40/comply]
+PASS bisection branch at L=0.95: status ok, dps returned, upper end complies  [ok/40/comply]
+PASS rate-qualified branch: higher precision reported and the upper end complies at it  [80/comply]
+PASS Sayer window: 15 m 2 min with 50 m 3 min at ±1 min has no common GF
+PASS Sayer window: zero bottom time is a valid plan
+PASS Sayer window: a window entirely before arrival is empty
+PASS second-difference bound rounded down to 4 significant digits  [8.710e-04]
+PASS tie: least H equals L, reported with the binding endpoint and the domain bound  [[{'seg': 3, 'depth_m': 0.0, 'compartment': 3}, {'note': 'H = L (domain bound H >= L binds)'}]]
+PASS one-shot iterator rejected by all four public functions  [[True, True, True, True]]
+PASS one-shot generator rejected by all four public functions  [[True, True, True, True]]
+PASS the same plan as a tuple gives the list verdict
+ALL PASS

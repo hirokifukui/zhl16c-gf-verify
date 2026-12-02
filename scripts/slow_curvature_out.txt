@@ -1,0 +1,8 @@
+# slow_curvature.py output (all enclosures rounded outward)
+
+rho'' < 0 on [250, 800] min (50 sub-intervals): True; largest upper end < -1.66303e-8
+whole last ascent [0, 800] min (800 pieces): rho'' < 0 for compartment 16: True; compartment 16 exceeds all others by > 0.138544
+least admissible GF_low L0 = rho16(0) in [0.19202444124517543, 0.19202444124517544]; at L = L0 the least GF_high is the limit L0 + T rho16'(0) in [0.945971201688539, 0.945971201688540]; an interior contact exists for L0 < L < l(T)
+contact time for GF_low = 0.20: t in [306.10405831006738686, 306.10405831006738687] min
+H_min''(0.20) in [202.198857186387, 202.198857186388]
+l(T): binding reaches surfacing at GF_low in [0.217756296543244, 0.217756296543245]

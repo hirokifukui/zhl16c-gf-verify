@@ -1,0 +1,31 @@
+| implementation | path scored | model condition | rows | violate | worst slack | max g* - GF_high | where (depth: count) |
+|---|---|---|---:|---:|---:|---:|---|
+| dive-deco 6.1.2 | driver output, bottom recorded once | ref. eqs, cpt 1 = 4 min (own table) | 720 | 24 | -0.02644 | -0.00063 | 30 m: 6, 24 m: 5, 27 m: 5 |
+| dive-deco 6.1.2 | driver output, bottom recorded every 1 s | ref. eqs, cpt 1 = 4 min (own table) | 720 | 372 | -0.10068 | -0.00050 | 9 m: 90, 15 m: 72, 12 m: 62 |
+| dive-deco + D1 fix | driver output, bottom recorded every 1 s | ref. eqs, cpt 1 = 4 min (own table) | 720 | 0 | 0.00051 | -0.00051 |  |
+| OSTC4 28d8ed2 | stop table, ascent rebuilt by harness; planner called once | common ref. 1b, W 0.0627 | 720 | 283 | -0.03223 | +0.03223 | 6 m: 57, 9 m: 54, 3 m: 48 |
+| OSTC4 + D3 fix | stop table, ascent rebuilt by harness; planner called once | common ref. 1b, W 0.0627 | 720 | 2 | -0.00889 | +0.00650 | 9 m: 1, 3 m: 1 |
+| OSTC4 28d8ed2 | stop table, ascent rebuilt by harness; planner every 10 s | common ref. 1b, W 0.0627 | 720 | 2 | -0.00889 | +0.00650 | 9 m: 1, 3 m: 1 |
+| OSTC4 + D3 fix | stop table, ascent rebuilt by harness; planner every 10 s | common ref. 1b, W 0.0627 | 720 | 2 | -0.00889 | +0.00650 | 9 m: 1, 3 m: 1 |
+| OSTC4 28d8ed2 | stop table, ascent rebuilt by harness; planner called once | own W 0.0493, initial 0.7902 | 720 | 407 | -0.04228 | +0.04228 | 6 m: 80, 3 m: 74, 9 m: 70 |
+| OSTC4 + D3 fix | stop table, ascent rebuilt by harness; planner called once | own W 0.0493, initial 0.7902 | 720 | 225 | -0.01415 | +0.01276 | 15 m: 42, 9 m: 37, 12 m: 31 |
+| OSTC4 28d8ed2 | stop table, ascent rebuilt by harness; planner every 10 s | own W 0.0493, initial 0.7902 | 720 | 182 | -0.01903 | +0.01903 | 15 m: 32, 21 m: 27, 9 m: 26 |
+| OSTC4 + D3 fix | stop table, ascent rebuilt by harness; planner every 10 s | own W 0.0493, initial 0.7902 | 720 | 225 | -0.01415 | +0.01276 | 15 m: 42, 9 m: 37, 12 m: 31 |
+| OSTC4 + D3 fix | ascent the planner adopted (continuous rows) | own W 0.0493, initial 0.7902 | 605; 605 of 612 rows in the deco branch (7 discontinuous excluded); 108 rows never enter it | 15 | -0.01415 | +0.01110 | 0 m: 6, 3 m: 5, 9 m: 2 |
+| hwOS 794b0dc | displayed schedule | own: cpt 1 = 4 min, initial 0.7902 | 719 (+1 flagged 0x80, not scored as complete) | 90 | -0.01005 | +0.01005 | 0 m: 90 |
+| hwOS, ceiling round-up exact | displayed schedule | own: cpt 1 = 4 min, initial 0.7902 | 719 (+1 flagged 0x80, not scored as complete) | 57 | -0.00860 | +0.00860 | 0 m: 57 |
+| hwOS 794b0dc | planner's internal path, from a continuous descent | own: cpt 1 = 4 min, initial 0.7902 | 719 (+1 flagged 0x80, not scored as complete) | 179 | -0.00283 | +0.00283 | 0 m: 114, 2.9421 m: 36, 5.8842 m: 10 |
+| hwOS, ceiling round-up exact | planner's internal path, from a continuous descent | own: cpt 1 = 4 min, initial 0.7902 | 719 (+1 flagged 0x80, not scored as complete) | 0 | 0.00001 | -0.00001 |  |
+| Subsurface 22804ae | plan samples | own: initial 0.781 | 720 | 64 | -0.00119 | +0.00119 | 0 m: 64 |
+| Subsurface, final surfacing unrounded | plan samples | own: initial 0.781 | 720 | 0 | 0.00006 | -0.00006 |  |
+| Subsurface, planner initial 0.790 | plan samples | initial 0.790 | 720 | 49 | -0.00145 | +0.00145 | 0 m: 49 |
+| Subsurface 22804ae | plan samples (planner unchanged) | scorer initial 0.79 only (sensitivity) | 720 | 286 | -0.00970 | +0.00970 | 0 m: 286 |
+
+Implementation's own state (no reference scoring):
+  hwOS 794b0dc, planner's own tissues and GF at every plan event: lines 719 (excl. 1 flagged 0x80), margin < 0 at some event 178 (arrival only 98), least margin -0.00283455849
+  hwOS, ceiling round-up exact, planner's own tissues and GF at every plan event: lines 719 (excl. 1 flagged 0x80), margin < 0 at some event 0 (arrival only 0), least margin 9.65595245e-06
+  Subsurface 22804ae, plan() state on reaching the surface: lines 720, surface GF above GF_high 70, largest excess 0.001196748
+  Subsurface, final surfacing unrounded, plan() state at the surface: lines 720, surface GF above GF_high 0, largest excess -0.000042308
+  Subsurface, planner initial 0.790, plan() state at the surface: lines 720, surface GF above GF_high 56, largest excess 0.001455424
+  OSTC4 + D3 fix, 30 25 40 85: TRIAL_CEILING_M 8.994494 STOP_M 9.000000 ARRIVAL_CEILING_M 9.235081 AT_M 9.000001
+  OSTC4 + D3 fix, 45 15 100 100: TRIAL_CEILING_M 2.966567 STOP_M 3.000000 ARRIVAL_CEILING_M 3.122629 AT_M 3.000000

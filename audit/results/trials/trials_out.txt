@@ -1,0 +1,6 @@
+NEDU TR 11-06 shallow (VVal-18): DCS 3/192 (cases/dives)  g* = 0.9426..0.9427  [confirmed]
+NEDU TR 11-06 deep (BVM(3)): DCS 10/198 (cases/dives; 10 after case review; 11/198 as first reported)  g* = 0.7621..0.7622  [confirmed]
+NEDU (Andrew & Doolette 2020) VVal-79 132 fsw/20: DCS 0/96 (cases/dives)  g* = 0.9956..0.9957  [confirmed: DHM 50:43, 60/30 fsw/min]
+DNC USN-Rev6 140/20 at 40 msw: DCS 1/20 (treated/performed)  g* = 1.0566..1.0567  [via DHM 50:43; DNC travel rates assumed 60/30]
+DNC USN-Rev6 + 3 min at 3 msw: DCS 1/12 (treated/performed)  g* = 0.9542..0.9543  [via DHM 50:43; DNC travel rates assumed 60/30]
+DNC, both schedules: 2 treated of 29 dives after excluding 3 censored dives (the schedule of the censored dives is not reported; per-schedule denominators 20 and 12 include them). Andrew & Doolette 2020 report 2/29.

@@ -1,0 +1,2 @@
+1b (reference): 3 m: 1.92373 m/min; 21 m: 3.1714 m/min; 90 m: 7.95411 m/min; deepest start meeting the condition at 9 m/min: 105.089 m
+4-min first compartment: 3 m: 2.24004 m/min; 21 m: 3.79962 m/min; 90 m: 9.77801 m/min; deepest start meeting the condition at 9 m/min: 81.0205 m

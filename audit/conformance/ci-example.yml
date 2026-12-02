@@ -1,0 +1,20 @@
+# .github/workflows/gf-conformance.yml (example)
+name: gf-conformance
+on: [push, pull_request]
+jobs:
+  conformance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: {repository: hirokifukui/zhl16c-gf-verify, path: conformance-kit}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install mpmath
+      - run: ./build_driver.sh                  # project-specific: builds a driver that prints DRIVER_FORMAT lines
+      - run: python3 conformance-kit/audit/code/reference/grid.py > grid_in.txt
+      - run: ./driver < grid_in.txt > schedules.txt
+      - run: python3 conformance-kit/audit/conformance/conform.py schedules.txt conformance-kit/audit/conformance/configs/<impl>.json --expect grid --jobs 2 --out conform_out   # exit 0 only for a complete, readable, compliant grid
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: conform_out, path: conform_out}

@@ -1,0 +1,9 @@
+# keep generated files byte-identical: no end-of-line conversion
+*.csv -text
+*.OUT -text
+*.IN -text
+*.SET -text
+*.f -text
+*.diff -text
+# hashed in lean_logs/source_sha256.txt: always LF, on every platform
+lean/** text eol=lf

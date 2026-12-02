@@ -1,0 +1,1 @@
+hwOS 794b0dc, planner's own tissues and GF at every plan event: lines 719 (excl. 1 flagged 0x80), margin < 0 at some event 178 (arrival only 98), least margin -0.00283455849

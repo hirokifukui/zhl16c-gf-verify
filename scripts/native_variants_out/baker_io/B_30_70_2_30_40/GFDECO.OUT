@@ -1,0 +1,42 @@
+                          DECOMPRESSION CALCULATION PROGRAM
+                        Developed in FORTRAN by Erik C. Baker
+ 
+ 
+ 
+Description:    run                                                                   
+ 
+Gasmix Summary:                        FO2    FHe    FN2
+                          Gasmix # 1  0.210  0.000  0.790
+ 
+ 
+                                    DIVE PROFILE
+ 
+Seg-  Segm.  Run   | Gasmix | Ascent    From     To      Rate    | Constant
+ment  Time   Time  |  Used  |   or     Depth   Depth    +Dn/-Up  |  Depth
+  #   (min)  (min) |    #   | Descent  (mswg)  (mswg)  (msw/min) |  (mswg)
+----- -----  ----- | ------ | -------  ------  ------  --------- | --------
+  1     1.5    1.5 |    1   | Descent     0.     30.      20.0   |
+  2    40.0   41.5 |    1   |                                    |    30.
+  3     0.9   42.4 |    1   | Ascent     30.     21.     -10.0   |
+  4    15.0   57.4 |    1   |                                    |    21.
+ 
+ 
+                               DECOMPRESSION PROFILE
+ 
+          Leading compartment enters the decompression zone at   15.9 mswg
+                 Deepest possible decompression stop is   15.0 mswg
+ 
+Seg-  Segm.  Run   | Gasmix | Ascent   Ascent         |  DECO   STOP   RUN
+ment  Time   Time  |  Used  |   To      Rate    Grad. |  STOP   TIME   TIME
+  #   (min)  (min) |    #   | (mswg) (msw/min) Factor | (mswg)  (min)  (min)
+----- -----  ----- | ------ | ------ --------- ------ | ------  -----  -----
+  5     0.9   58.3 |    1   |   12.    -10.0          |
+  6     3.7   62.0 |    1   |                   0.30  |    12      4     62
+  7     0.3   62.3 |    1   |    9.    -10.0          |
+  8     7.7   70.0 |    1   |                   0.40  |     9      8     70
+  9     0.3   70.3 |    1   |    6.    -10.0          |
+ 10    17.7   88.0 |    1   |                   0.50  |     6     18     88
+ 11     0.3   88.3 |    1   |    3.    -10.0          |
+ 12    31.7  120.0 |    1   |                   0.60  |     3     32    120
+ 13     0.3  120.3 |    1   |    0.    -10.0          |
+                                                0.70  |

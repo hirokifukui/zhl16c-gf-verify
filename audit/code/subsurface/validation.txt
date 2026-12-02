@@ -1,0 +1,194 @@
+######## grid line 212
+-- ss_out.txt line:
+30 25 40 85 10.000000000 | A 30.000000 9.000000 2.366666667; S 9.000000 9.000000 1.633333333; A 9.000000 6.000000 0.333333333; S 6.000000 6.000000 2.666666667; A 6.000000 3.000000 0.333333333; S 3.000000 3.000000 3.666666667; A 3.000000 0.000000 0.333333333;
+===== line 212: 30 m, 25 min, GF 40/85, err=0, gf_low_pressure_this_dive=2.000000000 bar
+-- diveplan entries (cumulative time s, depth mm, cyl, entered):
+   t=    0  d= 66000  cyl=0  entered=0
+   t=  100  d= 30000  cyl=0  entered=1
+   t= 1500  d= 30000  cyl=0  entered=1
+   t= 1642  d=  9000  cyl=0  entered=0
+   t= 1740  d=  9000  cyl=0  entered=0
+   t= 1760  d=  6000  cyl=0  entered=0
+   t= 1920  d=  6000  cyl=0  entered=0
+   t= 1940  d=  3000  cyl=0  entered=0
+   t= 2160  d=  3000  cyl=0  entered=0
+   t= 2180  d=     0  cyl=0  entered=0
+-- dc samples (time s, depth mm):
+       0      0 (entered)
+     100  30000 (entered)
+    1500  30000 (entered)
+    1642   9000
+    1740   9000
+    1760   6000
+    1920   6000
+    1940   3000
+    2160   3000
+    2180      0
+-- Subsurface planner notes (dive->notes, HTML):
+Subsurface (22804ae12bb0) dive plan created on (date)
+Runtime: 36min
+ | depth | duration | runtime | gas
+↓ |  30m |   2min |   2min | Air 
+→ |  30m |  23min |  25min | 
+↑ |   9m |   2min |  27min | 
+- |   9m |   2min |  29min | 
+↑ |   6m |   0min |  29min | 
+- |   6m |   3min |  32min | 
+↑ |   3m |   0min |  32min | 
+- |   3m |   4min |  36min | 
+↑ |   0m |   0min |  36min | 
+CNS: 6%
+OTU: 18
+Deco model: Bühlmann ZHL-16C with GFLow = 40% and GFHigh = 85%
+ATM pressure: 1,000mbar (100m)
+Gas consumption (based on SAC 20|17L/min):
+2,270L of Air (345L during planned ascent)
+
+######## grid line 457
+-- ss_out.txt line:
+45 30 30 70 21.878084148 | A 45.000000 21.000000 2.700000000; S 21.000000 21.000000 2.300000000; A 21.000000 18.000000 0.333333333; S 18.000000 18.000000 3.666666667; A 18.000000 15.000000 0.333333333; S 15.000000 15.000000 4.666666667; A 15.000000 12.000000 0.333333333; S 12.000000 12.000000 6.666666667; A 12.000000 9.000000 0.333333333; S 9.000000 9.000000 12.666666667; A 9.000000 6.000000 0.333333333; S 6.000000 6.000000 23.666666667; A 6.000000 3.000000 0.333333333; S 3.000000 3.000000 41.666666667; A 3.000000 0.000000 0.333333333;
+===== line 457: 45 m, 30 min, GF 30/70, err=0, gf_low_pressure_this_dive=3.187808415 bar
+-- diveplan entries (cumulative time s, depth mm, cyl, entered):
+   t=    0  d= 66000  cyl=0  entered=0
+   t=  150  d= 45000  cyl=0  entered=1
+   t= 1800  d= 45000  cyl=0  entered=1
+   t= 1962  d= 21000  cyl=0  entered=0
+   t= 2100  d= 21000  cyl=0  entered=0
+   t= 2120  d= 18000  cyl=0  entered=0
+   t= 2340  d= 18000  cyl=0  entered=0
+   t= 2360  d= 15000  cyl=0  entered=0
+   t= 2640  d= 15000  cyl=0  entered=0
+   t= 2660  d= 12000  cyl=0  entered=0
+   t= 3060  d= 12000  cyl=0  entered=0
+   t= 3080  d=  9000  cyl=0  entered=0
+   t= 3840  d=  9000  cyl=0  entered=0
+   t= 3860  d=  6000  cyl=0  entered=0
+   t= 5280  d=  6000  cyl=0  entered=0
+   t= 5300  d=  3000  cyl=0  entered=0
+   t= 7800  d=  3000  cyl=0  entered=0
+   t= 7820  d=     0  cyl=0  entered=0
+-- dc samples (time s, depth mm):
+       0      0 (entered)
+     150  45000 (entered)
+    1800  45000 (entered)
+    1962  21000
+    2100  21000
+    2120  18000
+    2340  18000
+    2360  15000
+    2640  15000
+    2660  12000
+    3060  12000
+    3080   9000
+    3840   9000
+    3860   6000
+    5280   6000
+    5300   3000
+    7800   3000
+    7820      0
+-- Subsurface planner notes (dive->notes, HTML):
+Subsurface (22804ae12bb0) dive plan created on (date)
+Runtime: 130min
+ | depth | duration | runtime | gas
+↓ |  45m |   3min |   3min | Air 
+→ |  45m |  27min |  30min | 
+↑ |  21m |   3min |  33min | 
+- |  21m |   2min |  35min | 
+↑ |  18m |   0min |  35min | 
+- |  18m |   4min |  39min | 
+↑ |  15m |   0min |  39min | 
+- |  15m |   5min |  44min | 
+↑ |  12m |   0min |  44min | 
+- |  12m |   7min |  51min | 
+↑ |   9m |   0min |  51min | 
+- |   9m |  13min |  64min | 
+↑ |   6m |   0min |  64min | 
+- |   6m |  24min |  88min | 
+↑ |   3m |   0min |  88min | 
+- |   3m |  42min | 130min | 
+↑ |   0m |   0min | 130min | 
+CNS: 15%
+OTU: 40
+Deco model: Bühlmann ZHL-16C with GFLow = 30% and GFHigh = 70%
+ATM pressure: 1,000mbar (100m)
+Gas consumption (based on SAC 20|17L/min):
+6,104L of Air (2,957L during planned ascent)
+
+######## grid line 720
+-- ss_out.txt line:
+60 60 100 100 22.787049035 | A 60.000000 24.000000 4.033333333; S 24.000000 24.000000 1.966666667; A 24.000000 21.000000 0.333333333; S 21.000000 21.000000 5.666666667; A 21.000000 18.000000 0.333333333; S 18.000000 18.000000 8.666666667; A 18.000000 15.000000 0.333333333; S 15.000000 15.000000 14.666666667; A 15.000000 12.000000 0.333333333; S 12.000000 12.000000 21.666666667; A 12.000000 9.000000 0.333333333; S 9.000000 9.000000 33.666666667; A 9.000000 6.000000 0.333333333; S 6.000000 6.000000 57.666666667; A 6.000000 3.000000 0.333333333; S 3.000000 3.000000 105.666666667; A 3.000000 0.000000 0.333333333;
+===== line 720: 60 m, 60 min, GF 100/100, err=0, gf_low_pressure_this_dive=3.278704904 bar
+-- diveplan entries (cumulative time s, depth mm, cyl, entered):
+   t=    0  d= 66000  cyl=0  entered=0
+   t=  200  d= 60000  cyl=0  entered=1
+   t= 3600  d= 60000  cyl=0  entered=1
+   t= 3842  d= 24000  cyl=0  entered=0
+   t= 3960  d= 24000  cyl=0  entered=0
+   t= 3980  d= 21000  cyl=0  entered=0
+   t= 4320  d= 21000  cyl=0  entered=0
+   t= 4340  d= 18000  cyl=0  entered=0
+   t= 4860  d= 18000  cyl=0  entered=0
+   t= 4880  d= 15000  cyl=0  entered=0
+   t= 5760  d= 15000  cyl=0  entered=0
+   t= 5780  d= 12000  cyl=0  entered=0
+   t= 7080  d= 12000  cyl=0  entered=0
+   t= 7100  d=  9000  cyl=0  entered=0
+   t= 9120  d=  9000  cyl=0  entered=0
+   t= 9140  d=  6000  cyl=0  entered=0
+   t=12600  d=  6000  cyl=0  entered=0
+   t=12620  d=  3000  cyl=0  entered=0
+   t=18960  d=  3000  cyl=0  entered=0
+   t=18980  d=     0  cyl=0  entered=0
+-- dc samples (time s, depth mm):
+       0      0 (entered)
+     200  60000 (entered)
+    3600  60000 (entered)
+    3842  24000
+    3960  24000
+    3980  21000
+    4320  21000
+    4340  18000
+    4860  18000
+    4880  15000
+    5760  15000
+    5780  12000
+    7080  12000
+    7100   9000
+    9120   9000
+    9140   6000
+   12600   6000
+   12620   3000
+   18960   3000
+   18980      0
+-- Subsurface planner notes (dive->notes, HTML):
+Subsurface (22804ae12bb0) dive plan created on (date)
+Runtime: 316min
+ | depth | duration | runtime | gas
+↓ |  60m |   3min |   3min | Air 
+→ |  60m |  57min |  60min | 
+↑ |  24m |   4min |  64min | 
+- |  24m |   2min |  66min | 
+↑ |  21m |   0min |  66min | 
+- |  21m |   6min |  72min | 
+↑ |  18m |   0min |  72min | 
+- |  18m |   9min |  81min | 
+↑ |  15m |   0min |  81min | 
+- |  15m |  15min |  96min | 
+↑ |  12m |   0min |  96min | 
+- |  12m |  22min | 118min | 
+↑ |   9m |   0min | 118min | 
+- |   9m |  34min | 152min | 
+↑ |   6m |   0min | 152min | 
+- |   6m |  58min | 210min | 
+↑ |   3m |   0min | 210min | 
+- |   3m | 106min | 316min | 
+↑ |   0m |   0min | 316min | 
+CNS: 52%
+OTU: 112
+Deco model: Bühlmann ZHL-16C with GFLow = 100% and GFHigh = 100%
+ATM pressure: 1,000mbar (100m)
+Gas consumption (based on SAC 20|17L/min):
+15,702L of Air (7,607L during planned ascent)
+Warning:  high pO₂ value 1.451 bar at 3:20 with gas Air at depth 60 m!
+Warning:  high pO₂ value 1.451 bar at 60:00 with gas Air at depth 60 m!
+

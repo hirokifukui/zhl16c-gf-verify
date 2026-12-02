@@ -1,0 +1,29 @@
+--- a/src/p2_deco.c
++++ b/src/p2_deco.c (host shim)
+@@ -2606,7 +2606,7 @@
+ 		else                          deco_info &= ~DECO_STOPS_ALT;
+ 
+ 		// initialize the simulated tissues with the current state of the real tissues
+-		memcpy(sim_pres_tissue_N2, real_pres_tissue_N2, 256);
++		(memcpy(sim_pres_tissue_N2,real_pres_tissue_N2,sizeof sim_pres_tissue_N2),memcpy(sim_pres_tissue_He,real_pres_tissue_He,sizeof sim_pres_tissue_He),memcpy(sim_pres_delta_N2,real_pres_delta_N2,sizeof sim_pres_delta_N2),memcpy(sim_pres_delta_He,real_pres_delta_He,sizeof sim_pres_delta_He));
+ 
+ 		// initialize the gas types
+ 		for( i = 0; i < NUM_GAS; i++ )
+@@ -5425,7 +5425,7 @@
+ 	vault_deco_info         = char_O_deco_info;
+ 
+ 	// copy the real pressures to the vault
+-	memcpy(vault_pres_tissue_N2, real_pres_tissue_N2, 256);
++	(memcpy(vault_pres_tissue_N2,real_pres_tissue_N2,sizeof vault_pres_tissue_N2),memcpy(vault_pres_tissue_He,real_pres_tissue_He,sizeof vault_pres_tissue_He),memcpy(vault_pres_delta_N2,real_pres_delta_N2,sizeof vault_pres_delta_N2),memcpy(vault_pres_delta_He,real_pres_delta_He,sizeof vault_pres_delta_He));
+ }
+ 
+ static void pull_tissues_from_vault(void)
+@@ -5439,7 +5439,7 @@
+ 	convert_cur_CNS_for_display();
+ 
+ 	// copy the vault back to the real pressures
+-	memcpy(real_pres_tissue_N2, vault_pres_tissue_N2, 256);
++	(memcpy(real_pres_tissue_N2,vault_pres_tissue_N2,sizeof real_pres_tissue_N2),memcpy(real_pres_tissue_He,vault_pres_tissue_He,sizeof real_pres_tissue_He),memcpy(real_pres_delta_N2,vault_pres_delta_N2,sizeof real_pres_delta_N2),memcpy(real_pres_delta_He,vault_pres_delta_He,sizeof real_pres_delta_He));
+ }
+ 
+ 

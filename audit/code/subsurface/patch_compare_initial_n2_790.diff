@@ -1,0 +1,11 @@
+--- a/core/deco.cpp
++++ b/core/deco.cpp
+@@ -519,7 +519,7 @@
+ 	*ds = deco_state();
+ 	clear_vpmb_state(ds);
+ 	for (ci = 0; ci < 16; ci++) {
+-		ds->tissue_n2_sat[ci] = (surface_pressure - ((in_planner && (pref_deco_mode(true) == VPMB)) ? WV_PRESSURE_SCHREINER : WV_PRESSURE)) * N2_IN_AIR / 1000;
++		ds->tissue_n2_sat[ci] = (surface_pressure - ((in_planner && (pref_deco_mode(true) == VPMB)) ? WV_PRESSURE_SCHREINER : WV_PRESSURE)) * 790 / 1000;   /* comparison build: initial N2 fraction 0.790 */
+ 		ds->tissue_he_sat[ci] = 0.0;
+ 		ds->max_n2_crushing_pressure[ci] = 0.0;
+ 		ds->max_he_crushing_pressure[ci] = 0.0;

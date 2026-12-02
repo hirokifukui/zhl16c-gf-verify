@@ -1,0 +1,12 @@
+--- a/core/planner.cpp
++++ b/core/planner.cpp
+@@ -548,7 +548,8 @@
+ 		tolerance_limit = tissue_tolerance_calc(ds, dive, dive->depth_to_bar(trial_depth), true);
+ 		if (pref_deco_mode(true) == VPMB)
+ 			update_regression(ds, dive);
+-		if (deco_allowed_depth(tolerance_limit, surface_pressure, dive, 1).mm > trial_depth.mm - deltad) {
++		if ((trial_depth.mm - deltad <= 0) ? (tolerance_limit > surface_pressure)   /* comparison build: final step to the surface, unrounded ceiling */
++		    : (deco_allowed_depth(tolerance_limit, surface_pressure, dive, 1).mm > trial_depth.mm - deltad)) {
+ 			/* We should have stopped */
+ 			clear_to_ascend = false;
+ 			break;

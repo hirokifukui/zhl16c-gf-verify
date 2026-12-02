@@ -1,0 +1,7 @@
+ostc4 step 0s: rows changed by the permutation: per-line reset 0, without reset 7
+ostc4 step 10s: rows changed by the permutation: per-line reset 0, without reset 0
+ostc4-fix step 0s: rows changed by the permutation: per-line reset 0, without reset 7
+ostc4-fix step 10s: rows changed by the permutation: per-line reset 0, without reset 0
+hwOS: rows changed by the permutation: 0
+dive-deco 1 s: rows changed by the permutation: 0
+OSTC4 planner called once, ref. 1b, W 0.0627: bundled order 283 (D3 fix 2); permuted without per-line reset 289 (D3 fix 8)

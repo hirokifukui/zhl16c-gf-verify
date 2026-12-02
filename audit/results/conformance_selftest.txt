@@ -1,0 +1,33 @@
+ok  empty file: exit 2 (want 2) | dive-deco 6.1.2:  (lines 0, expected any)
+ok  lines without separator only: exit 2 (want 2) | dive-deco 6.1.2: 2 invalid (lines 2, expected any)
+ok  driver error only: exit 2 (want 2) | dive-deco 6.1.2: 1 driver_error (lines 1, expected any)
+ok  header without ascent: exit 2 (want 2) | dive-deco 6.1.2: 1 invalid (lines 1, expected any)
+ok  unknown tag: exit 2 (want 2) | dive-deco 6.1.2: 1 invalid (lines 1, expected any)
+ok  stop with different ends: exit 2 (want 2) | dive-deco 6.1.2: 1 invalid (lines 1, expected any)
+ok  schedule not reaching the surface: exit 2 (want 2) | dive-deco 6.1.2: 1 invalid (lines 1, expected any)
+ok  one row against the full grid: exit 2 (want 2) | dive-deco 6.1.2: 1 comply, 719 missing (lines 1, expected 720)
+ok  compliant row twice: exit 2 (want 2) | dive-deco 6.1.2: 1 comply, 1 duplicate (lines 2, expected 1)
+ok  planner warning (incomplete schedule): exit 2 (want 2) | hwOS 794b0dc (depths converted with to_ref.py): 1 warning (lines 1, expected 1)
+ok  row outside the expected set: exit 2 (want 2) | dive-deco 6.1.2: 1 comply, 1 unexpected (lines 2, expected 1)
+ok  compliant row, expected set = that row: exit 0 (want 0) | dive-deco 6.1.2: 1 comply (lines 1, expected 1)
+ok  compliant rows, expect any: exit 0 (want 0) | dive-deco 6.1.2: 2 comply (lines 2, expected any)
+ok  violating row: exit 1 (want 1) | dive-deco 6.1.2: 1 violate (lines 1, expected 1)
+ok  violating row among missing ones: exit 1 (want 1) | dive-deco 6.1.2: 719 missing, 1 violate (lines 1, expected 720)
+ok  anchor_m missing: exit 2 (want 2) | reference protocol (ZH-L16C 1b, W 0.0627, 0.79, surface 1.0): 1 invalid, 1 missing (lines 1, expected 1)
+ok  same row with its anchor_m: exit 1 (want 1) | reference protocol (ZH-L16C 1b, W 0.0627, 0.79, surface 1.0): 1 violate (lines 1, expected 1)
+ok  seven fields before '|': exit 2 (want 2) | reference protocol (ZH-L16C 1b, W 0.0627, 0.79, surface 1.0): 1 invalid, 1 missing (lines 1, expected 1)
+ok  anchor convention misspelt in the config: exit 2 (want 2) | conform.py: config: anchor must be 'native' or 'stop', not 'nativ'
+ok  unknown config key: exit 2 (want 2) | conform.py: config: unknown keys ['anchr']
+ok  expected-set file with a short line: exit 2 (want 2) | conform.py: --expect /tmp/tmpfaat1tea/keys.txt, line 1: not a profile key 'depth bt gfl gfh' (fewer than 4 fields)
+ok  explicit anchor, no stop, interior violation: exit 1 (want 1) | reference protocol (ZH-L16C 1b, W 0.0627, 0.79, surface 1.0): 1 violate (lines 1, expected any)
+ok  parent environment sets T1/W: exit 0 (want 0) | reference protocol (ZH-L16C 1b, W 0.0627, 0.79, surface 1.0): 1 comply (lines 1, expected 1)
+ok  model used: ZHL-16C 1b N2, W 0.0627
+ok  three rows, --jobs 1: exit 1 (want 1) | dive-deco 6.1.2: 2 comply, 1 violate (lines 3, expected any)
+ok  three rows, --jobs 2: exit 1 (want 1) | dive-deco 6.1.2: 2 comply, 1 violate (lines 3, expected any)
+ok  scores.jsonl identical for --jobs 1 and 2
+ok  planner warning with a broken path: exit 2 (want 2) | hwOS 794b0dc (depths converted with to_ref.py): 1 invalid (lines 1, expected 1)
+ok  status of that line: invalid
+ok  complete row plus a warning row: exit 2 (want 2) | hwOS 794b0dc (depths converted with to_ref.py): 1 comply, 1 warning (lines 2, expected any)
+ok  complete row alone: exit 0 (want 0) | hwOS 794b0dc (depths converted with to_ref.py): 1 comply (lines 1, expected any)
+ok  worst_slack ignores the warning row: 0.35942268737045413 = 0.35942268737045413
+ok  failed rerun in the same --out: exits 0, 2; files left []

@@ -1,0 +1,26 @@
+Licence notice (the full legal code is at the URL below).
+
+The author's original text, figures and analyses in this archive, to the extent of
+the author's rights (README.md, audit/README.md, audit/conformance/DRIVER_FORMAT.md,
+supplement/, paper/, lean_logs/, every output file written by the scripts in
+scripts/ and its subdirectories, including tables_generated.md and the *_out.*,
+*.json and *.csv files, figures/*.pdf and figures/*.png, and the scores, analyses
+and summaries in audit/results/), are
+
+Copyright (c) 2026 Hiroki Fukui
+
+licensed under the Creative Commons Attribution 4.0 International License
+(CC BY 4.0). Legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Values transcribed from published sources (chamber no-stop times, manufacturers'
+NDL tables, published schedules and man-trial outcomes), in the scripts and in the
+outputs, are reported by those sources and are not relicensed here; the sources
+keep their own terms. They are cited in supplement/S1_sources.md,
+supplement/reference_planner/reconstruction_sources.md and in
+audit/code/trials/trials.py.
+
+Not covered by this licence: scripts/native_variants_out/baker_io/, the raw input
+and output of runs of Erik C. Baker's gfdeco.f and of its variant, which follow
+its terms ("DISTRIBUTE FREELY - CREDIT THE AUTHOR"); and the code in
+audit/code/ostc4/, audit/code/hwos/ and audit/code/subsurface/, which is under the
+GNU General Public License as stated in NOTICE.

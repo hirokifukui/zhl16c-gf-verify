@@ -1,0 +1,17 @@
+setting                                                      NDL18 NDL24 NDL30 NDL40 | stop 30/25 40/20 45/30 multi | verify
+base (C-1b, pw .0627, GF40/85, dest, 9 m/min, last 3 m, 10m=1bar)    46    23    14     7 |         9    20    65    44 | True
+variant C-1 (4.0 min)                                           46    23    14     7 |         9    20    65    44 | True
+b45 approx                                                      47    23    14     7 |         9    19    65    44 | True
+pw 0.0493                                                       45    22    13     7 |         9    21    68    46 | True
+pw 0.0567                                                       46    23    14     7 |         9    20    66    45 | True
+salt 0.10052 bar/m                                              45    22    14     7 |         9    20    66    45 | True
+fresh 0.09807 bar/m                                             49    24    14     7 |         8    18    61    41 | True
+last stop 6 m                                                   46    23    14     7 |        11    25    87    60 | True
+ascent 10 m/min                                                 46    22    13     7 |         9    20    65    44 | True
+ascent 18 m/min                                                 44    22    12     6 |         9    20    64    44 | True
+check interp (sound)                                            43    21    13     6 |        10    21    66    46 | True
+check start (sound, conservative)                               43    19    11     5 |        16    29    79    62 | True
+ndl_rule gf_lo                                                  46    23    14     7 |         9    20    65    44 | True
+anchor fixed 9 m                                                46    23    14     7 |        10    25    81    48 | True
+GF 30/70                                                        32    16     9     4 |        19    33    96    69 | True
+GF 45/95                                                        56    29    17     9 |         5    13    52    33 | True

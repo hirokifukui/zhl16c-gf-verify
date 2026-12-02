@@ -1,0 +1,5 @@
+Official repository check (2026-12-01, https://code.heinrichsweikamp.com/public, raw-file/tip)
+ostc4 Common/Src/decom.c   sha256 f7c95aa71598f05905f6a2737eb8ca3a4346b4563d5404f66f3c167e9a71c6cd
+  byte-identical to mirror mikeller/ostc4 28d8ed2; the four 10-s table values are present; static check (352 points, 4 off) same as mirror; GPL-3.0-or-later header.
+hwos_code src/p2_deco.c    sha256 74eab71cee11b7c5c6fbbfdd2c2970f47e87645abfbf19f3dead3a8af6c13d94
+  differs from mirror mikeller/hwos_code 794b0dc only in two comment lines (533, 640: RAM-use comments); lines 1416 and 1548 (+0.99 rounding) and the stop-chaining counter identical; host build gives the same 720 schedules byte for byte.

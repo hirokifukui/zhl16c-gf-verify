@@ -1,0 +1,20 @@
+dive-deco violations (stop / native / native+T1 matched)
+  orig bulk  87 24 24 | undet/err [(0, 0), (0, 0), (0, 0)]
+  orig 1-s   75 382 372 | undet/err [(0, 0), (0, 0), (0, 0)]
+  fix bulk   4 0 0 | undet/err [(0, 0), (0, 0), (0, 0)]
+  fix 1-s    4 34 0 | undet/err [(0, 0), (0, 0), (0, 0)]
+  fix 1-s native violators: worst comp Counter({1: 34})
+  fix 1-s T1 min slack 0.0005125966640725441
+  max g*-GF_high dd2_single -0.0006332675606313121
+  max g*-GF_high dd2_1 -0.0004998543321512727
+  max g*-GF_high dd3_single -0.0006340451780151302
+  max g*-GF_high dd3_1 -0.00051259666407244
+OSTC4 violations (native, ref 1b W0.0627)
+  orig single        (283, 437, 0, 0)
+  fix single         (2, 718, 0, 0)
+  orig step10        (2, 718, 0, 0)
+  fix step10         (2, 718, 0, 0)
+  fix single W0493   (217, 503, 0, 0)
+  orig single W0493  (405, 315, 0, 0)
+  export: rows with g_lo<g_hi 720 / 720
+  hmin status Counter({'ok': 607, None: 108, 'infeasible': 5}) rate_ok Counter({True: 607, None: 113})

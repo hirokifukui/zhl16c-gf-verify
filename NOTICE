@@ -1,0 +1,78 @@
+Third-party material
+
+1. Erik C. Baker, gfdeco.f (Gradient Factor Decompression Program in FORTRAN),
+   "DISTRIBUTE FREELY - CREDIT THE AUTHOR". The original is not included; it is
+   read from the DecoTengu 0.14.1 source distribution (doc/gfdeco.f).
+   scripts/native_variants.py writes, at run time and outside this archive, a
+   variant (scripts/native_variants_out/gfdeco_C1b_a.f, not included) that
+   replaces the nitrogen a-coefficient table (lines 2068-2071) with the ZHL-16C
+   1b values; its SHA-256 is recorded in scripts/native_variants_out.md.
+   scripts/native_variants_out/baker_io/ holds the raw input and output of 15
+   runs of the original (B_ directories) and 15 runs of the variant (C1b_a_
+   directories). Both print the original program's fixed model label
+   "ZH-L16B/GF"; the directory name identifies which program produced a run.
+   These outputs follow Baker's terms, not the MIT or CC BY 4.0 licences of this
+   archive. Credit: Erik C. Baker.
+
+2. DecoTengu 0.14.1 (Artur Wroblewski), GNU General Public License v3 or later.
+   Not included. Several scripts import it at run time from the unpacked source
+   distribution given by PYTHONPATH (native_runs.py, native_variants.py,
+   extra_checks.py, known_gf_control.py, departure_check.py, fig_data.py).
+
+3. Lean 4 and Mathlib, Apache License 2.0. Not included. The Lean toolchain is
+   specified in lean/lean-toolchain; Mathlib and its dependencies are pinned in
+   lean/lake-manifest.json and fetched by Lake.
+
+4. Published values used as inputs (cited in supplement/S1_sources.md and
+   supplement/reference_planner/reconstruction_sources.md): mean
+   no-stop times of 43 dive-computer models (Sayer et al. 2014, Table 3; in
+   scripts/sayer_rescore.py), NDL tables from manufacturers' manuals (in
+   scripts/ndl_intervals.py) and published schedules. Man-trial schedules and
+   outcomes (NEDU TR 11-06; Andrew & Doolette 2020, Diving and Hyperbaric
+   Medicine 50:43-48) are transcribed in audit/code/trials/trials.py. They are
+   transcribed for scoring and are not relicensed under MIT or CC BY 4.0; the
+   sources keep their own terms.
+
+5. dive-deco (Kuba Groblewski), MIT License. Not included; audit/run_all.sh
+   clones it at the commit in audit/code/UPSTREAM_PINS.txt.
+   audit/code/divedeco/patch_*.diff modify it and contain short excerpts of it;
+   they are distributed under the MIT License with its copyright notice
+   ("Copyright (c) 2024 Kuba Groblewski"); the permission text is the same as
+   in the root LICENSE.
+
+6. OSTC4 firmware (heinrichs weikamp gmbh and contributors). Not included;
+   cloned at the pinned commit of the GitHub mirror of the official repository
+   (https://code.heinrichsweikamp.com/public). Common/Src/decom.c and the headers used carry
+   GNU General Public License v3-or-later notices. Discovery/Src/buehlmann.c
+   carries no file-level notice, and the mirror has no top-level licence file;
+   it is treated as GPL-3.0-or-later, the licence stated by the other source
+   files of the same firmware. The observation patches keep one line of context
+   around each change, so that they contain as little of buehlmann.c as
+   possible. The harness (audit/code/ostc4/harness.c,
+   stub.c, stub_headers/) is compiled together with these files, and the
+   patches (audit/code/ostc4/patch_*.diff) contain short context excerpts of
+   them. audit/code/ostc4/ is distributed under the GNU General Public License
+   v3 or later (audit/code/ostc4/LICENSE).
+
+7. hwOS firmware (heinrichs weikamp gmbh), src/p2_deco.c, GNU General Public
+   License v3 or later. Not included; cloned at the pinned commit of the GitHub
+   mirror of the official repository.
+   audit/code/hwos/make_host.py writes modified copies of p2_deco.c into the
+   work directory at build time (none is committed); host_shim.diff shows the
+   host change and contains short excerpts. audit/code/hwos/ is distributed
+   under the GNU General Public License v3 or later (audit/code/hwos/LICENSE).
+
+8. Subsurface (the Subsurface developers), GNU General Public License v2.0
+   only (SPDX identifier GPL-2.0 in its source files).
+   Not included; cloned at the pinned commit, and its libdivecomputer
+   submodule headers (Subsurface/libdc, LGPL-2.1) are fetched at build time.
+   The driver links Subsurface's core; audit/code/subsurface/shims.cpp contains
+   a verbatim copy of get_gas_string from core/qthelper.cpp; the comparison
+   patches contain short excerpts of core/. audit/code/subsurface/ is
+   distributed under the GNU General Public License v2.0 only
+   (audit/code/subsurface/LICENSE).
+
+9. Driver outputs in audit/results/ are the schedules printed by the programs
+   in 5-8 when run on the grid, together with the author's scores and analyses
+   of them. They are distributed under CC BY 4.0; the licences of those
+   programs are understood not to extend to their output.

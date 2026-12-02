@@ -1,0 +1,5 @@
+# departure_check.py output
+
+A. Reference model, air: destination ambient minus inspired N2 at departure, every 3-m step from 3 to 90 m: > 0; smallest 0.022533 bar (step 3 m -> surface); the margin grows with depth
+B. DecoTengu 0.14.1 (own model and pressure map), 4 profiles x 3 settings: 69 ascents after a stop (1104 compartment checks); smallest margins (bar of ambient pressure): premise 1 0.140420, premise 2 0.000568, premise 3 0.025671
+C. Compartment 1, GF 0.40, 50 m -> surface in 5 min from tissue 1.774943 bar: destination bound 1.784943 bar (destination check passes); arrival tissue in [2.132027, 2.132028] bar (violates); inspired N2 at departure 4.6905 bar > destination ambient 1 bar (premise 3 fails)

@@ -1,0 +1,9 @@
+&Program_Settings
+Units = 'msw',
+Altitude_Dive_Algorithm = 'OFF',
+Minimum_Deco_Stop_Time = 1.0,
+Gradient_Factor_Lo = 0.4,
+Gradient_Factor_Hi = 0.85,
+RMV_During_Dive = 20.0,
+RMV_During_Deco = 15.0
+/

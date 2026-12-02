@@ -1,0 +1,4 @@
+dive-deco https://github.com/kg32/dive-deco.git 7f70ce0feba1b907c8baa18d7f3227c5e57050fe
+ostc4 https://github.com/mikeller/ostc4.git 28d8ed24c01237fbcbafd3b647a626f53c868211
+subsurface https://github.com/subsurface/subsurface.git 22804ae12bb0789043c19654757fac32bee16cd0
+hwos_code https://github.com/mikeller/hwos_code.git 794b0dcdad4779a13b51d0c1d19f72e5320747e7

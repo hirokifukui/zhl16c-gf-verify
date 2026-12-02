@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.lake/
+scripts/gfdeco
+scripts/native_variants_out/gfdeco_B
+scripts/native_variants_out/gfdeco_C1b_a
+scripts/native_variants_out/gfdeco_C1b_a.f
+audit/work/
+.DS_Store

@@ -1,0 +1,125 @@
+ok  dd2_single.txt: 720 rows, 720 distinct, expected 720
+ok  dd2_single.txt: no driver error rows
+ok  dd2_1.txt: 720 rows, 720 distinct, expected 720
+ok  dd2_1.txt: no driver error rows
+ok  dd3_single.txt: 720 rows, 720 distinct, expected 720
+ok  dd3_single.txt: no driver error rows
+ok  dd3_1.txt: 720 rows, 720 distinct, expected 720
+ok  dd3_1.txt: no driver error rows
+ok  o_single.txt: 720 rows, 720 distinct, expected 720
+ok  o_single.txt: no driver error rows
+ok  o_step10.txt: 720 rows, 720 distinct, expected 720
+ok  o_step10.txt: no driver error rows
+ok  of_single.txt: 720 rows, 720 distinct, expected 720
+ok  of_single.txt: no driver error rows
+ok  of_step10.txt: 720 rows, 720 distinct, expected 720
+ok  of_step10.txt: no driver error rows
+ok  harness605.txt: 605 rows, 605 distinct, expected 605
+ok  harness605.txt: no driver error rows
+ok  adopted605.txt: 605 rows, 605 distinct, expected 605
+ok  adopted605.txt: no driver error rows
+ok  hw_out.txt: 720 rows, 720 distinct, expected 720
+ok  hw_out.txt: no driver error rows
+ok  hw_ref.txt: 720 rows, 720 distinct, expected 720
+ok  hw_ref.txt: no driver error rows
+ok  hw_internal_ref.txt: 720 rows, 720 distinct, expected 720
+ok  hw_internal_ref.txt: no driver error rows
+ok  hw_strict.txt: 720 rows, 720 distinct, expected 720
+ok  hw_strict.txt: no driver error rows
+ok  hw_strict_ref.txt: 720 rows, 720 distinct, expected 720
+ok  hw_strict_ref.txt: no driver error rows
+ok  hw_internal_strict_ref.txt: 720 rows, 720 distinct, expected 720
+ok  hw_internal_strict_ref.txt: no driver error rows
+ok  ss.txt: 720 rows, 720 distinct, expected 720
+ok  ss.txt: no driver error rows
+ok  ss_final.txt: 720 rows, 720 distinct, expected 720
+ok  ss_final.txt: no driver error rows
+ok  ss_init790.txt: 720 rows, 720 distinct, expected 720
+ok  ss_init790.txt: no driver error rows
+ok  out/dd2_single_stop.jsonl: 720 rows, 720 distinct, expected 720
+ok  out/dd2_single_stop.jsonl: no scoring errors
+ok  out/dd2_single_nat.jsonl: 720 rows, 720 distinct, expected 720
+ok  out/dd2_single_nat.jsonl: no scoring errors
+ok  out/dd2_single_t1.jsonl: 720 rows, 720 distinct, expected 720
+ok  out/dd2_single_t1.jsonl: no scoring errors
+ok  out/dd2_1_stop.jsonl: 720 rows, 720 distinct, expected 720
+ok  out/dd2_1_stop.jsonl: no scoring errors
+ok  out/dd2_1_nat.jsonl: 720 rows, 720 distinct, expected 720
+ok  out/dd2_1_nat.jsonl: no scoring errors
+ok  out/dd2_1_t1.jsonl: 720 rows, 720 distinct, expected 720
+ok  out/dd2_1_t1.jsonl: no scoring errors
+ok  out/dd3_single_stop.jsonl: 720 rows, 720 distinct, expected 720
+ok  out/dd3_single_stop.jsonl: no scoring errors
+ok  out/dd3_single_nat.jsonl: 720 rows, 720 distinct, expected 720
+ok  out/dd3_single_nat.jsonl: no scoring errors
+ok  out/dd3_single_t1.jsonl: 720 rows, 720 distinct, expected 720
+ok  out/dd3_single_t1.jsonl: no scoring errors
+ok  out/dd3_1_stop.jsonl: 720 rows, 720 distinct, expected 720
+ok  out/dd3_1_stop.jsonl: no scoring errors
+ok  out/dd3_1_nat.jsonl: 720 rows, 720 distinct, expected 720
+ok  out/dd3_1_nat.jsonl: no scoring errors
+ok  out/dd3_1_t1.jsonl: 720 rows, 720 distinct, expected 720
+ok  out/dd3_1_t1.jsonl: no scoring errors
+ok  out/o_single_nat.jsonl: 720 rows, 720 distinct, expected 720
+ok  out/o_single_nat.jsonl: no scoring errors
+ok  out/of_single_nat.jsonl: 720 rows, 720 distinct, expected 720
+ok  out/of_single_nat.jsonl: no scoring errors
+ok  out/o_step10_nat.jsonl: 720 rows, 720 distinct, expected 720
+ok  out/o_step10_nat.jsonl: no scoring errors
+ok  out/of_step10_nat.jsonl: 720 rows, 720 distinct, expected 720
+ok  out/of_step10_nat.jsonl: no scoring errors
+ok  out/o_single_r0perm_nat.jsonl: 720 rows, 720 distinct, expected 720
+ok  out/o_single_r0perm_nat.jsonl: no scoring errors
+ok  out/of_single_r0perm_nat.jsonl: 720 rows, 720 distinct, expected 720
+ok  out/of_single_r0perm_nat.jsonl: no scoring errors
+ok  out/o_single_own.jsonl: 720 rows, 720 distinct, expected 720
+ok  out/o_single_own.jsonl: no scoring errors
+ok  out/of_single_own.jsonl: 720 rows, 720 distinct, expected 720
+ok  out/of_single_own.jsonl: no scoring errors
+ok  out/o_step10_own.jsonl: 720 rows, 720 distinct, expected 720
+ok  out/o_step10_own.jsonl: no scoring errors
+ok  out/of_step10_own.jsonl: 720 rows, 720 distinct, expected 720
+ok  out/of_step10_own.jsonl: no scoring errors
+ok  out/of_single_W0493.jsonl: 720 rows, 720 distinct, expected 720
+ok  out/of_single_W0493.jsonl: no scoring errors
+ok  out/o_single_W0493.jsonl: 720 rows, 720 distinct, expected 720
+ok  out/o_single_W0493.jsonl: no scoring errors
+ok  out/h605_W0493.jsonl: 605 rows, 605 distinct, expected 605
+ok  out/h605_W0493.jsonl: no scoring errors
+ok  out/a605_W0493.jsonl: 605 rows, 605 distinct, expected 605
+ok  out/a605_W0493.jsonl: no scoring errors
+ok  out/a605_W0493_F7902.jsonl: 605 rows, 605 distinct, expected 605
+ok  out/a605_W0493_F7902.jsonl: no scoring errors
+ok  out/hw_nat.jsonl: 720 rows, 720 distinct, expected 720
+ok  out/hw_nat.jsonl: no scoring errors
+ok  out/hw_own.jsonl: 720 rows, 720 distinct, expected 720
+ok  out/hw_own.jsonl: no scoring errors
+ok  out/hw_stop.jsonl: 720 rows, 720 distinct, expected 720
+ok  out/hw_stop.jsonl: no scoring errors
+ok  out/hw_strict_own.jsonl: 720 rows, 720 distinct, expected 720
+ok  out/hw_strict_own.jsonl: no scoring errors
+ok  out/hw_internal_own.jsonl: 720 rows, 720 distinct, expected 720
+ok  out/hw_internal_own.jsonl: no scoring errors
+ok  out/hw_internal_strict_own.jsonl: 720 rows, 720 distinct, expected 720
+ok  out/hw_internal_strict_own.jsonl: no scoring errors
+ok  out/hw_int_fill_own.jsonl: 720 rows, 720 distinct, expected 720
+ok  out/hw_int_fill_own.jsonl: no scoring errors
+ok  out/hw_int_fill_lin_own.jsonl: 720 rows, 720 distinct, expected 720
+ok  out/hw_int_fill_lin_own.jsonl: no scoring errors
+ok  out/ss_nat.jsonl: 720 rows, 720 distinct, expected 720
+ok  out/ss_nat.jsonl: no scoring errors
+ok  out/ss_own.jsonl: 720 rows, 720 distinct, expected 720
+ok  out/ss_own.jsonl: no scoring errors
+ok  out/ss_stop.jsonl: 720 rows, 720 distinct, expected 720
+ok  out/ss_stop.jsonl: no scoring errors
+ok  out/ss_final_own.jsonl: 720 rows, 720 distinct, expected 720
+ok  out/ss_final_own.jsonl: no scoring errors
+ok  out/ss_init790_own.jsonl: 720 rows, 720 distinct, expected 720
+ok  out/ss_init790_own.jsonl: no scoring errors
+ok  out/: no unlisted score files
+ok  out/impact_dd2_1_t1.jsonl: 372 rows for 372 violating complete schedules
+ok  out/impact_dd2_single_t1.jsonl: 24 rows for 24 violating complete schedules
+ok  out/impact_o_single_nat.jsonl: 283 rows for 283 violating complete schedules
+ok  out/impact_hw_own.jsonl: 90 rows for 90 violating complete schedules
+ok  out/impact_ss_own.jsonl: 64 rows for 64 violating complete schedules
+ok  out/impact_a605_W0493_F7902.jsonl: 15 rows for 15 violating complete schedules

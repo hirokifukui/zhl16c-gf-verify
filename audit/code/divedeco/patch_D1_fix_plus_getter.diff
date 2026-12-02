@@ -1,0 +1,20 @@
+--- upstream/src/buhlmann/buhlmann_model.rs
++++ fix/src/buhlmann/buhlmann_model.rs
+@@ -264,6 +264,8 @@
+         }
+     }
+ 
++    pub fn gf_low_depth_m(&self) -> f64 { self.state.gf_low_depth.map(|d| d.as_meters()).unwrap_or(-1.0) }
++
+     pub fn tissues(&self) -> Vec<Compartment> {
+         self.compartments.clone()
+     }
+@@ -480,7 +482,7 @@
+             let max_gf = self.calc_max_sloped_gf(self.config.gf, record.depth);
+ 
+             let should_recalc_all_tissues =
+-                !self.is_sim() && self.config.recalc_all_tissues_m_values;
++                self.config.recalc_all_tissues_m_values;
+             match should_recalc_all_tissues {
+                 true => self.recalculate_all_tissues_with_gf(record, max_gf),
+                 false => self.recalculate_leading_compartment_with_gf(record, max_gf),

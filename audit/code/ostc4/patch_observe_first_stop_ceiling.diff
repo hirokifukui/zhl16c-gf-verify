@@ -1,0 +1,14 @@
+--- a/Discovery/Src/buehlmann.c
++++ b/Discovery/Src/buehlmann.c
+@@ -10,2 +10,3 @@
+ 
++#include <stdio.h>
+ #include <string.h>
+@@ -192,2 +193,3 @@
+ 
++		fprintf(stderr, "TRIAL_CEILING_M %.6f STOP_M %.6f\n", (ceiling - gSurface_pressure_bar) * 10.0f, gStop.depth * 10.0f);
+ /*	reached first stop */
+@@ -214,2 +216,3 @@
+ 		tts_seconds += ascend_with_all_gaschanges(pDiveSettings, pressure_delta);
++		{ float c_arr = tissue_tolerance(); fprintf(stderr, "ARRIVAL_CEILING_M %.6f AT_M %.6f\n", (c_arr - gSurface_pressure_bar) * 10.0f, (gPressure - gSurface_pressure_bar) * 10.0f); }
+ 	}

@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use this archive, please cite it using the metadata below, and the paper listed under references. Licences apply per directory and file (README.md, Licence; NOTICE); they are not alternatives."
+title: "zhl16c-gf-verify: code, Lean proofs and data"
+type: software
+authors:
+  - family-names: Fukui
+    given-names: Hiroki
+    orcid: "https://orcid.org/0009-0008-7122-522X"
+    affiliation: "Research Institute of Criminal Psychiatry / Sex Offender Medical Center, Tokyo, Japan; Department of Neuropsychiatry, Kyoto University"
+version: "1.0.0"
+date-released: "2026-12-02"
+doi: "10.5281/zenodo.24740274"
+repository-code: "https://github.com/hirokifukui/zhl16c-gf-verify"
+license-url: "https://github.com/hirokifukui/zhl16c-gf-verify/blob/v1.0.0/NOTICE"
+keywords:
+  - decompression
+  - Bühlmann ZHL-16C
+  - Buhlmann
+  - ZHL-16C
+  - gradient factors
+  - dive computer
+  - software audit
+  - conformance testing
+  - formal verification
+  - Lean 4
+  - interval arithmetic
+  - Mathlib
+  - reproducibility
+references:
+  - type: article
+    title: "Do dive planners keep their own gradient factors? An audit of four open-source decompression codes with Lean-proved scoring"
+    authors:
+      - family-names: Fukui
+        given-names: Hiroki
+        orcid: "https://orcid.org/0009-0008-7122-522X"
+    year: 2026
+    status: submitted

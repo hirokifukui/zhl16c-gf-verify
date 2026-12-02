@@ -1,0 +1,2 @@
+[run_all] Subsurface: WITH_SUBSURFACE=0, reusing the saved schedules and observation logs in results/subsurface
+[run_all] done: <workdir>

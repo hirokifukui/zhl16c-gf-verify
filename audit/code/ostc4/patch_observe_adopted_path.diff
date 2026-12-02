@@ -1,0 +1,45 @@
+--- a/Discovery/Src/buehlmann.c
++++ b/Discovery/Src/buehlmann.c
+@@ -1 +1,2 @@
++#include <stdio.h>
+ /*	getrennte Gase f�r die verschiedenen Modi
+@@ -71,2 +72,3 @@
+ 	{
++		fprintf(stderr,"B\n");
+ 		pressure = gPressure;
+@@ -80,2 +82,3 @@
+ 	{
++		fprintf(stderr,"R\n");
+ 		gPressure = pressure;
+@@ -114,2 +117,3 @@
+ 
++	fprintf(stderr,"BEGIN\n");
+ 	/* internal copying */
+@@ -118,2 +122,3 @@
+ 	gPressure = pLifeData->pressure_ambient_bar;
++	fprintf(stderr,"P0 %.9g\n",(double)gPressure);
+ 	gGas_id = 0;
+@@ -197,2 +202,3 @@
+ 			buehlmann_backup_and_restore(false);
++			fprintf(stderr,"J %.9g\n",(double)gPressure);
+ 			tts_seconds -= ascend_time;
+@@ -253,2 +259,3 @@
+ 				decom_tissues_exposure2(10, &pDiveSettings->decogaslist[gGas_id], gPressure,gTissue_nitrogen_bar,gTissue_helium_bar); // some seconds at least at each stop
++				fprintf(stderr,"S %.9g 10\n",(double)gPressure);
+ 				decom_oxygen_calculate_cns_exposure(10, &pDiveSettings->decogaslist[gGas_id], gPressure, &gCNS);
+@@ -280,2 +287,3 @@
+ 	pDecoInfo->output_time_to_surface_seconds = tts_seconds;
++	fprintf(stderr,"END %d\n",tts_seconds);
+ }
+@@ -469,2 +477,3 @@
+ 		gPressure = gSurface_pressure_bar;
++		fprintf(stderr,"P %.9g\n",(double)gPressure);
+ 		return 0;
+@@ -515,2 +524,3 @@
+                                               pressureBottom, pressureTop_tmp, gTissue_nitrogen_bar, gTissue_helium_bar);
++          fprintf(stderr,"A %.9g %.9g %d\n",(double)pressureBottom,(double)pressureTop_tmp,time_for_ascend);
+ 					decom_oxygen_calculate_cns_stage_SchreinerStyle(time_for_ascend,&pDiveSettings->decogaslist[gGas_id],
+@@ -522,2 +532,3 @@
+     gPressure = pressureTop;
++    fprintf(stderr,"P %.9g\n",(double)gPressure);
+ 	return seconds;

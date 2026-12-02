@@ -1,0 +1,5 @@
+orig: anchor differs 533/720; stop table differs 476 (with anchor diff 476, anchor same 0); anchor same 187
+   positive-anchor pairs 533: median bulk 17.191 m, 1-s 6.927 m, 1-s range 3.119-12.226 m
+D1 fix: anchor differs 533/720; stop table differs 476 (with anchor diff 476, anchor same 0); anchor same 187
+   positive-anchor pairs 533: median bulk 17.191 m, 1-s 6.927 m, 1-s range 3.119-12.226 m
+stop-table-change sets: orig 476 fix 476 common 473

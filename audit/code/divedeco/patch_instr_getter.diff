@@ -1,0 +1,11 @@
+--- upstream/src/buhlmann/buhlmann_model.rs
++++ instr/src/buhlmann/buhlmann_model.rs
+@@ -264,6 +264,8 @@
+         }
+     }
+ 
++    pub fn gf_low_depth_m(&self) -> f64 { self.state.gf_low_depth.map(|d| d.as_meters()).unwrap_or(-1.0) }
++
+     pub fn tissues(&self) -> Vec<Compartment> {
+         self.compartments.clone()
+     }

@@ -1,0 +1,2 @@
+30/25 GF_low 0.40: ceiling after the rolled-back probe (6.667 m) = 8.994 m; ceiling on arrival at 9 m = 9.235..9.235 m; max rho at arrival = 0.41415
+45/15 GF_low 1.00: ceiling after the rolled-back probe (1.667 m) = 2.967 m; ceiling on arrival at 3 m = 3.123..3.123 m; max rho at arrival = 1.01110

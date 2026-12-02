@@ -1,0 +1,20 @@
+{
+ "1": {
+  "excluded_by_15_50": 43,
+  "smallest_15_50_gap_lower_bound": 0.0612332846971621,
+  "not_excluded_by_15_50": [],
+  "excluded_by_another_pair": {},
+  "not_excluded_by_any_pair": []
+ },
+ "2": {
+  "excluded_by_15_50": 42,
+  "smallest_15_50_gap_lower_bound": 0.008261952025196596,
+  "not_excluded_by_15_50": [
+   "UEMIS SDA"
+  ],
+  "excluded_by_another_pair": {},
+  "not_excluded_by_any_pair": [
+   "UEMIS SDA"
+  ]
+ }
+}
