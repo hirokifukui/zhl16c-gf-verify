@@ -13,6 +13,6 @@ Run from the repository root (Python with mpmath; matplotlib for the figures):
 
     python3 paper/make_tables.py audit/results > paper/tables.md
     python3 paper/make_figures.py audit/results figures
-    python3 paper/check_numbers.py audit/results paper/manuscript.md     # 37 checks
+    python3 paper/check_numbers.py audit/results paper/manuscript.md     # 42 checks
 
 `make_figures.py` imports `maxgf.py` from `audit/code/reference/` (located from the script itself) for Figure 4. After `bash audit/run_all.sh WORKDIR`, pass `WORKDIR/results` instead of `audit/results`.

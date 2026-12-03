@@ -87,7 +87,7 @@ def fig2():
     cmap = ListedColormap([OK, VIOL, NA])
     skip = incomplete_keys()
     rows = [("dive-deco (1 s logging)", "divedeco/dd2_1_t1.jsonl", "divedeco/dd3_1_t1.jsonl", "D1: all compartments recomputed", ()),
-            ("OSTC4 (planner called once)", "ostc4/o_single_nat.jsonl", "ostc4/of_single_nat.jsonl", "D3: four table entries corrected", ()),
+            ("OSTC4 (tissues and planner every 1 s)", "ostc4/o_step1_nat.jsonl", "ostc4/of_step1_nat.jsonl", "D3: four table entries corrected", ()),
             ("hwOS (displayed schedule)", "hwos/hw_own.jsonl", "hwos/hw_strict_own.jsonl", "exact round-up of the ceiling", skip),
             ("Subsurface (plan samples)", "subsurface/ss_own.jsonl", "subsurface/ss_final_own.jsonl", "unrounded final surfacing check", ())]
     fig, axes = plt.subplots(4, 2, figsize=(7.0, 7.6), sharex=True, sharey=True)

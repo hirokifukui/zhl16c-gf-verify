@@ -31,14 +31,16 @@ c = lambda what, text: checks.append((what, text))
 v, n, ws = nv("divedeco/dd2_1_t1.jsonl"); c("dive-deco 1 s violations", f"{v} when it was logged every second (worst margin {ws:.3f})")
 v, n, _ = nv("divedeco/dd2_single_t1.jsonl"); c("dive-deco single violations", f"{v} of {n} schedules violated when the bottom was logged once")
 c("dive-deco after D1", f"gave {nv('divedeco/dd3_1_t1.jsonl')[0]} violations in both conditions" if nv("divedeco/dd3_single_t1.jsonl")[0] == 0 else "MISMATCH")
-v, n, ws = nv("ostc4/o_single_nat.jsonl"); c("OSTC4 single", f"{v} of {n} schedules violated on the common reference coefficients (worst excess over GF_high +{-ws:.3f})")
+v, n, ws = nv("ostc4/o_single_nat.jsonl"); assert n == 720; c("OSTC4 single", "same counts" if (v, n) == nv("ostc4/o_step1_nat.jsonl")[:2] else "MISMATCH")
+v1, n1, ws1 = nv("ostc4/o_step1_nat.jsonl"); f1n = nv("ostc4/of_step1_nat.jsonl")[0]; o1s, f1s = nv("ostc4/o_step1_own.jsonl")[0], nv("ostc4/of_step1_own.jsonl")[0]
+c("OSTC4 1 s", f"{v1} of {n1} stop tables, followed at 10 m/min, violated on the common reference coefficients (worst margin {ws1:.3f}) and {f1n} after the correction")
+c("OSTC4 1 s own", f"on OSTC4's own constants, {o1s} and {f1s}. Calling the planner once at the end of the bottom gave the same counts" if (o1s, f1s) == (nv("ostc4/o_single_own.jsonl")[0], nv("ostc4/of_single_own.jsonl")[0]) else "MISMATCH")
+c("OSTC4 1 s abstract", f"{v1} of {n1} schedules violated on reference coefficients and {f1n} after correcting them.")
+c("OSTC4 fix identical", "with the table corrected the same schedule in all 720 profiles" if open(P("ostc4", "of_step1.txt")).read() == open(P("ostc4", "of_single.txt")).read() else "MISMATCH")
 c("OSTC4 single after D3", f"and {nv('ostc4/of_single_nat.jsonl')[0]} after the correction")
-c("OSTC4 10 s", f"{nv('ostc4/o_step10_nat.jsonl')[0]} schedules violated before and after the correction" if nv("ostc4/o_step10_nat.jsonl")[0] == nv("ostc4/of_step10_nat.jsonl")[0] else "MISMATCH")
+c("OSTC4 10 s", f"then the counts were {nv('ostc4/o_step10_nat.jsonl')[0]} and {nv('ostc4/of_step10_nat.jsonl')[0]} on the common coefficients" if nv("ostc4/o_step10_nat.jsonl")[0] == nv("ostc4/of_step10_nat.jsonl")[0] else "MISMATCH")
 o1, f1, o10, f10 = (nv(f"ostc4/{k}_own.jsonl")[0] for k in ("o_single", "of_single", "o_step10", "of_step10"))
-c("OSTC4 own, abstract", f"OSTC4 {o1} ({nv('ostc4/o_single_nat.jsonl')[0]} on common reference coefficients)")
-c("OSTC4 own D3, abstract", f"gave {nv('ostc4/o_single_nat.jsonl')[0]}→{nv('ostc4/of_single_nat.jsonl')[0]} on the common coefficients, but {o1}→{f1} on its own ({o10}→{f10} with the planner run every 10 s)")
-c("OSTC4 own D3", f"violated in {o1} schedules before and {f1} after the correction when the planner was called once, and in {o10} and {f10} when it was called every 10 s")
-c("OSTC4 own D3, discussion", f"({o1}→{f1} and {o10}→{f10})")
+c("OSTC4 own 10 s", f"and {o10} and {f10} on OSTC4's own")
 # where the remaining own-constant violations sit, and whether the planner's own ascent complies
 keyl = lambda l: tuple(l.split("|")[0].split()[:4])
 FS = [l for l in open(P("ostc4", "of_single.txt")) if "|" in l]
@@ -57,14 +59,13 @@ c("OSTC4 adopted, W only", f"{nv('ostc4/a605_W0493.jsonl')[0]} schedules violate
 c("OSTC4 adopted paths", f"({len(rows('ostc4/a605_W0493.jsonl'))} continuous paths)")
 fs = open(P("ostc_first_stop_ceiling.txt")).read()
 tr = [float(x) for x in re.findall(r"TRIAL_CEILING_M ([\d.]+)", fs)]; ar = [float(x) for x in re.findall(r"ARRIVAL_CEILING_M ([\d.]+)", fs)]
-c("OSTC4 first stop 1", f"the ceiling was {tr[0]:.3f} m after the trial and {ar[0]:.3f} m on arrival at the 9 m stop")
+c("OSTC4 first stop 1", f"he ceiling was {tr[0]:.3f} m after the trial and {ar[0]:.3f} m on arrival at the 9 m stop")
 c("OSTC4 first stop 2", f"and {tr[1]:.3f} m and {ar[1]:.3f} m at the 3 m stop")
-c("OSTC4 first stop abstract", f"the ceiling was {ar[1] - 3:.2f}–{ar[0] - 9:.2f} m below the stop")
 hs = summ("hw_state.txt", r"margin < 0 at some event (\d+)"); ha = summ("hw_state.txt", r"arrival only (\d+)")
 hm = float(summ("hw_state.txt", r"least margin (\S+)")); hsm = float(summ("hw_state_strict.txt", r"least margin (\S+)"))
 c("hwOS own state", f"left its GF line in {hs} of 719 complete schedules (worst {hm:.4f}); in {ha} of them only")
 c("hwOS own state strict", f"none remained (least margin +{hsm:.7f})")
-c("hwOS internal", f"the counts were {nv('hwos/hw_internal_own.jsonl', True)[0]} and {nv('hwos/hw_internal_strict_own.jsonl', True)[0]}")
+c("hwOS internal", f"prepended, gave {nv('hwos/hw_internal_own.jsonl', True)[0]} and {nv('hwos/hw_internal_strict_own.jsonl', True)[0]}")
 v, n, ws = nv("hwos/hw_own.jsonl", True); v2 = nv("hwos/hw_strict_own.jsonl", True)[0]
 c("hwOS displayed", f"{v} of {n} schedules exceeded GF_high at surfacing (worst {ws:.4f}); with the exact round-up, {v2}")
 v, n, ws = nv("subsurface/ss_own.jsonl"); c("Subsurface displayed", f"{v} of {n} schedules exceeded GF_high at surfacing (worst margin {ws:.4f}")
@@ -79,11 +80,20 @@ R, rep, ex = imp("impact/impact_dd2_1_t1.jsonl")
 fr = max(r["extra_s"] / 60 / r["tst_min"] for r in rep if r["tst_min"] > 0)
 c("impact dive-deco", f"{len(rep)} of {len(R)} schedules were repaired by extending existing stops (median {S.median(ex):g} s, maximum {max(ex)} s; at most {100 * fr:.0f}% of a schedule's own stop time); {len(R) - len(rep)} violated")
 c("impact dive-deco distance", f"The largest ceiling distance was {max(r['gap_fixed_m'] for r in R):.2f} m")
-R, rep, ex = imp("impact/impact_o_single_nat.jsonl")
+R, rep, ex = imp("impact/impact_o_step1_nat.jsonl")
 c("impact OSTC4", f"median of {S.median(ex):g} s and at most {max(ex)} s ({len(rep)} of {len(R)} repaired; {max(r['gap_fixed_m'] for r in R):.2f} m with the GF frozen at the evidence point, {max(r['gap_line_m'] for r in R):.2f} m")
 R, rep, ex = imp("impact/impact_hw_own.jsonl"); c("impact hwOS", f"hwOS at most {max(ex)} s (median {S.median(ex):g} s; {max(r['gap_fixed_m'] for r in R):.2f} m)")
 R, rep, ex = imp("impact/impact_ss_own.jsonl"); c("impact Subsurface", f"Subsurface at most {max(ex)} s (median {S.median(ex):g} s; {1000 * max(r['gap_fixed_m'] for r in R):.0f} mm)")
-c("abstract extra stop", f"up to {max(imp('impact/impact_dd2_1_t1.jsonl')[2])} s of extra stops (dive-deco), {max(imp('impact/impact_o_single_nat.jsonl')[2])} s (OSTC4), {max(imp('impact/impact_hw_own.jsonl')[2])} s (hwOS) and {max(imp('impact/impact_ss_own.jsonl')[2])} s (Subsurface)")
+c("abstract extra stop", f"repaired most violating schedules (median {S.median(imp('impact/impact_ss_own.jsonl')[2]):g}–{S.median(imp('impact/impact_dd2_1_t1.jsonl')[2]):g} s per planner); {len(imp('impact/impact_dd2_1_t1.jsonl')[0]) - len(imp('impact/impact_dd2_1_t1.jsonl')[1])} dive-deco schedules violated before or at their first stop")
+c("abstract dive-deco", f"dive-deco violated {nv('divedeco/dd2_1_t1.jsonl')[0]} of 720 schedules (required GF up to {-nv('divedeco/dd2_1_t1.jsonl')[2]:.3f} above the line; ceilings up to {max(r['gap_fixed_m'] for r in imp('impact/impact_dd2_1_t1.jsonl')[0]):.2f} m above the schedule)")
+c("abstract hwOS", f"left its line in {hs} of 719 plans and none after an exact ceiling round-up; its displayed schedules violated in {nv('hwos/hw_own.jsonl', True)[0]}, then {nv('hwos/hw_strict_own.jsonl', True)[0]}")
+c("abstract Subsurface", f"Subsurface violated {nv('subsurface/ss_own.jsonl')[0]} of 720 at surfacing")
+med=[S.median(imp(f'impact/{k}.jsonl')[2]) for k in ('impact_dd2_1_t1','impact_hw_own','impact_ss_own')]+[S.median(imp('impact/impact_o_step1_nat.jsonl')[2])]
+c("median range consistent", "repaired most violating schedules" if min(med)==S.median(imp('impact/impact_ss_own.jsonl')[2]) and max(med)==S.median(imp('impact/impact_dd2_1_t1.jsonl')[2]) else "MISMATCH")
+oc=open(P("order_check.txt")).read()
+ocn = re.search(r'ostc4-fix step 0s: .*without reset (\d+)', oc).group(1)
+c("order dependence", f"without the reset, {ocn} rows of the corrected build called once")
+
 TR = open(P("trials", "trials_out.txt")).read()
 tri = {m.group(1): (m.group(2), m.group(3), m.group(4)) for m in
        re.finditer(r"^(.+?): DCS (\d+/\d+) .*?g\* = ([\d.]+)\.\.([\d.]+)", TR, re.M)}
@@ -93,13 +103,13 @@ def g(key):                                        # certified GF to 3 decimals;
 dcs = lambda key: next(v for k, v in tri.items() if key in k)[0]
 first = re.search(r"(\d+/\d+) as first reported", TR).group(1)
 c("NEDU", f"({g('deep'):.3f} against {g('shallow'):.3f}) and had more DCS ({dcs('deep')} after case review, initially {first}, against {dcs('shallow')})")
-c("NEDU abstract", f"had the lower certified GF ({g('deep'):.3f} against {g('shallow'):.3f}) and more DCS ({dcs('deep')} against {dcs('shallow')})")
+c("NEDU abstract", f"had the lower certified GF (the least constant GF it complies with; {g('deep'):.3f} against {g('shallow'):.3f}) and more DCS ({dcs('deep')} against {dcs('shallow')})")
 c("VVal-79", f"The VVal-79 schedule ({dcs('VVal-79')} DCS) has certified GF {g('VVal-79'):.3f}")
 dnc = re.search(r"DNC, both schedules: (\d+) treated of (\d+) dives after excluding (\d+)", TR)
 c("DNC", f"the two Swedish schedules {g('140/20'):.3f} and {g('+ 3 min'):.3f} ({dnc.group(1)} treated cases in {dnc.group(2)} dives after excluding {dnc.group(3)} dives")
 bad_d3 = [l for l in open(P("d3_static_orig.txt")) if l.startswith("BAD")]
 words = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five"}
-c("D3 static", f"{words.get(len(bad_d3), str(len(bad_d3)))} mistyped entries of OSTC4's 10-s exposure table" if bad_d3 and all("10_seconds" in l for l in bad_d3) else "MISMATCH")
+c("D3 static", f"{words.get(len(bad_d3), str(len(bad_d3)))} in the 10-s tables differ" if bad_d3 and all("10_seconds" in l for l in bad_d3) else "MISMATCH")
 
 bad = 0
 for what, text in checks:

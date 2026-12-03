@@ -28,12 +28,12 @@ out = []
 w = out.append
 
 w("**Table 1.** Planners audited. All were built from the pinned commit on a host computer; constants are the planner's own.\n")
-w("| planner | commit | language | entry point driven | first compartment | water vapour (bar) | initial N₂ fraction | anchor rule |")
-w("|---|---|---|---|---|---|---|---|")
-w("| dive-deco 6.1.2 | 7f70ce0 | Rust | library `plan` (bottom logged once or every 1 s) | 4 min (a 1.2599, b 0.5050) | 0.0627 | 0.79 | first depth where the ceiling becomes positive; never reset |")
-w("| OSTC4 | 28d8ed2 (mirror) | C | `buehlmann_calc_deco` (called once, or every 10 s during the bottom) | 5 min (1b) | 0.0493 | 0.7902 | first stop of the plan |")
-w("| hwOS | 794b0dc (mirror) | C | deco engine `p2_deco.c`, invoked twice per second as in dive mode | 4 min (a 1.2599, b 0.5050) | 0.0627 | 0.7902 | raised whenever a deeper stop is found |")
-w("| Subsurface | 22804ae | C++ | `plan()` in `core/planner.cpp` | 5 min (1b) | 0.0627 | 0.781 | deepest ceiling during the dive |")
+w("| planner | commit | language | entry point driven | first compartment | water vapour (bar) | initial N₂ fraction | anchor rule | GF evaluated at |")
+w("|---|---|---|---|---|---|---|---|---|")
+w("| dive-deco 6.1.2 | 7f70ce0 | Rust | library `plan` (bottom logged once or every 1 s) | 4 min (a 1.2599, b 0.5050) | 0.0627 | 0.79 | first depth where the ceiling becomes positive; never reset | current depth, truncated to a whole percent; GF_high when not in deco |")
+w("| OSTC4 | 28d8ed2 (mirror) | C | `buehlmann_calc_deco` (tissues and planner every 1 s during the bottom; called once or every 10 s as sensitivity) | 5 min (1b) | 0.0493 | 0.7902 | first stop of the plan | depth of the next stop (stop loop); GF_high within 0.5 m of the surface |")
+w("| hwOS | 794b0dc (mirror) | C | deco engine `p2_deco.c`, invoked twice per second as in dive mode | 4 min (a 1.2599, b 0.5050) | 0.0627 | 0.7902 | raised whenever a deeper stop is found | current depth in whole metres; GF_high within the no-stop limit |")
+w("| Subsurface | 22804ae | C++ | `plan()` in `core/planner.cpp` | 5 min (1b) | 0.0627 | 0.781 | deepest ceiling during the dive | current depth; tolerated pressure interpolated between anchor and surface |")
 w("")
 
 w("**Table 2.** Violations of each planner against its own GF line on the 720-profile grid. Scored rows use the reference equations with the stated constants and the planner's own anchor; certain verdicts under interval arithmetic. Worst margin: least lower bound of GF line minus required GF.\n")
@@ -41,10 +41,12 @@ w("| planner | path scored | model condition | rows | violate | worst margin | c
 w("|---|---|---|---:|---:|---:|---|---:|")
 spec = [("dive-deco", "driver output, bottom logged once", "own constants", "divedeco/dd2_single_t1.jsonl", "D1: sloped GF for every compartment", "divedeco/dd3_single_t1.jsonl", False),
         ("dive-deco", "driver output, bottom logged every 1 s", "own constants", "divedeco/dd2_1_t1.jsonl", "D1", "divedeco/dd3_1_t1.jsonl", False),
-        ("OSTC4", "stop table, planner called once", "reference coefficients", "ostc4/o_single_nat.jsonl", "D3: four 10-s table entries", "ostc4/of_single_nat.jsonl", False),
-        ("OSTC4", "stop table, planner every 10 s", "reference coefficients", "ostc4/o_step10_nat.jsonl", "D3", "ostc4/of_step10_nat.jsonl", False),
-        ("OSTC4", "stop table, planner called once", "own constants", "ostc4/o_single_own.jsonl", "D3", "ostc4/of_single_own.jsonl", False),
-        ("OSTC4", "stop table, planner every 10 s", "own constants", "ostc4/o_step10_own.jsonl", "D3", "ostc4/of_step10_own.jsonl", False),
+        ("OSTC4", "stop table, tissues and planner every 1 s", "reference coefficients", "ostc4/o_step1_nat.jsonl", "D3: four 10-s table entries", "ostc4/of_step1_nat.jsonl", False),
+        ("OSTC4", "stop table, tissues and planner every 1 s", "own constants", "ostc4/o_step1_own.jsonl", "D3", "ostc4/of_step1_own.jsonl", False),
+        ("OSTC4 (sensitivity)", "stop table, planner called once", "reference coefficients", "ostc4/o_single_nat.jsonl", "D3", "ostc4/of_single_nat.jsonl", False),
+        ("OSTC4 (sensitivity)", "stop table, planner called once", "own constants", "ostc4/o_single_own.jsonl", "D3", "ostc4/of_single_own.jsonl", False),
+        ("OSTC4 (sensitivity)", "stop table, tissues and planner every 10 s", "reference coefficients", "ostc4/o_step10_nat.jsonl", "D3", "ostc4/of_step10_nat.jsonl", False),
+        ("OSTC4 (sensitivity)", "stop table, tissues and planner every 10 s", "own constants", "ostc4/o_step10_own.jsonl", "D3", "ostc4/of_step10_own.jsonl", False),
         ("hwOS", "displayed schedule", "own constants", "hwos/hw_own.jsonl", "exact round-up of the ceiling", "hwos/hw_strict_own.jsonl", True),
         ("hwOS", "internal path", "own constants", "hwos/hw_internal_own.jsonl", "exact round-up of the ceiling", "hwos/hw_internal_strict_own.jsonl", True),
         ("Subsurface", "plan samples", "own constants", "subsurface/ss_own.jsonl", "unrounded final surfacing check", "subsurface/ss_final_own.jsonl", False)]
@@ -63,7 +65,7 @@ w("**Table 3.** Size of the violations. Repaired: the greedily extended schedule
 w("| series | violations | repaired | not repairable by extending existing stops | extra stop time, median / max (s) | max share of stop time | ceiling distance, GF frozen (m) | ceiling distance, GF line (m) |")
 w("|---|---:|---:|---:|---|---:|---:|---:|")
 for lab, f in (("dive-deco, bottom logged every 1 s", "impact/impact_dd2_1_t1.jsonl"), ("dive-deco, bottom logged once", "impact/impact_dd2_single_t1.jsonl"),
-               ("OSTC4, planner called once", "impact/impact_o_single_nat.jsonl"), ("OSTC4 + D3, adopted ascent", "impact/impact_a605_W0493_F7902.jsonl"),
+               ("OSTC4, tissues and planner every 1 s", "impact/impact_o_step1_nat.jsonl"), ("OSTC4 + D3, adopted ascent", "impact/impact_a605_W0493_F7902.jsonl"),
                ("hwOS, displayed (complete plans)", "impact/impact_hw_own.jsonl"), ("Subsurface", "impact/impact_ss_own.jsonl")):
     R = rows(f); rep = [r for r in R if r["outcome"] == "repaired"]
     ex = [r["extra_s"] for r in rep]; frac = [r["extra_s"] / 60 / r["tst_min"] for r in rep if r["tst_min"] > 0]
@@ -72,11 +74,11 @@ for lab, f in (("dive-deco, bottom logged every 1 s", "impact/impact_dd2_1_t1.js
       f"{max(r['gap_fixed_m'] for r in R):.3f} | {max(r['gap_line_m'] for r in R if r['gap_line_m'] is not None):.3f} |")
 w("")
 
-V = {k: scored(f"ostc4/{k}.jsonl")[1] for k in ("o_single_nat", "of_single_nat", "o_single_own", "of_single_own", "o_step10_own", "of_step10_own")}
+V = {k: scored(f"ostc4/{k}.jsonl")[1] for k in ("o_step1_nat", "of_step1_nat", "o_step1_own", "of_step1_own", "o_step10_nat", "of_step10_nat")}
 w("**Table 4.** Nine aspects raised by the audit, by the kind of evidence behind each.\n")
 w("| aspect | planner | evidence |")
 w("|---|---|---|")
-for a, p, e in (("coefficient table", "OSTC4 (D3)", f"defect confirmed by a single change: four entries disagree with the table's formula; on the reference coefficients the correction leaves {V['of_single_nat']} of {V['o_single_nat']} violations (planner called once); on OSTC4's own constants it gives {V['of_single_own']} from {V['o_single_own']} (called once) and {V['of_step10_own']} from {V['o_step10_own']} (every 10 s)"),
+for a, p, e in (("coefficient table", "OSTC4 (D3)", f"defect confirmed by a single change: four entries disagree with the table's formula; with tissues updated every second as in the firmware, the correction leaves {V['of_step1_nat']} of {V['o_step1_nat']} violations on the reference coefficients ({V['of_step1_own']} of {V['o_step1_own']} on OSTC4's own constants); with 10-s tissue updates, which the firmware does not use, {V['of_step10_nat']} and {V['o_step10_nat']}"),
                 ("constants", "all", "convention: first compartment, water vapour, initial nitrogen; reported as sensitivities"),
                 ("partial recomputation", "dive-deco (D1)", "defect confirmed by a single change: only the leading compartment receives the sloped GF in planning mode"),
                 ("anchor", "dive-deco, hwOS, Subsurface", "convention: depends on logging granularity, ratchets with deeper stops, or follows the deepest ceiling"),

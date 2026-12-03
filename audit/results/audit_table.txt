@@ -3,6 +3,10 @@
 | dive-deco 6.1.2 | driver output, bottom recorded once | ref. eqs, cpt 1 = 4 min (own table) | 720 | 24 | -0.02644 | -0.00063 | 30 m: 6, 24 m: 5, 27 m: 5 |
 | dive-deco 6.1.2 | driver output, bottom recorded every 1 s | ref. eqs, cpt 1 = 4 min (own table) | 720 | 372 | -0.10068 | -0.00050 | 9 m: 90, 15 m: 72, 12 m: 62 |
 | dive-deco + D1 fix | driver output, bottom recorded every 1 s | ref. eqs, cpt 1 = 4 min (own table) | 720 | 0 | 0.00051 | -0.00051 |  |
+| OSTC4 28d8ed2 | stop table, ascent rebuilt by harness; tissues and planner every 1 s | common ref. 1b, W 0.0627 | 720 | 283 | -0.03223 | +0.03223 | 6 m: 57, 9 m: 54, 3 m: 48 |
+| OSTC4 + D3 fix | stop table, ascent rebuilt by harness; tissues and planner every 1 s | common ref. 1b, W 0.0627 | 720 | 2 | -0.00889 | +0.00650 | 9 m: 1, 3 m: 1 |
+| OSTC4 28d8ed2 | stop table, ascent rebuilt by harness; tissues and planner every 1 s | own W 0.0493, initial 0.7902 | 720 | 407 | -0.04228 | +0.04228 | 6 m: 80, 3 m: 74, 9 m: 70 |
+| OSTC4 + D3 fix | stop table, ascent rebuilt by harness; tissues and planner every 1 s | own W 0.0493, initial 0.7902 | 720 | 225 | -0.01415 | +0.01276 | 15 m: 42, 9 m: 37, 12 m: 31 |
 | OSTC4 28d8ed2 | stop table, ascent rebuilt by harness; planner called once | common ref. 1b, W 0.0627 | 720 | 283 | -0.03223 | +0.03223 | 6 m: 57, 9 m: 54, 3 m: 48 |
 | OSTC4 + D3 fix | stop table, ascent rebuilt by harness; planner called once | common ref. 1b, W 0.0627 | 720 | 2 | -0.00889 | +0.00650 | 9 m: 1, 3 m: 1 |
 | OSTC4 28d8ed2 | stop table, ascent rebuilt by harness; planner every 10 s | common ref. 1b, W 0.0627 | 720 | 2 | -0.00889 | +0.00650 | 9 m: 1, 3 m: 1 |

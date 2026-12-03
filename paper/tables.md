@@ -1,11 +1,11 @@
 **Table 1.** Planners audited. All were built from the pinned commit on a host computer; constants are the planner's own.
 
-| planner | commit | language | entry point driven | first compartment | water vapour (bar) | initial N₂ fraction | anchor rule |
-|---|---|---|---|---|---|---|---|
-| dive-deco 6.1.2 | 7f70ce0 | Rust | library `plan` (bottom logged once or every 1 s) | 4 min (a 1.2599, b 0.5050) | 0.0627 | 0.79 | first depth where the ceiling becomes positive; never reset |
-| OSTC4 | 28d8ed2 (mirror) | C | `buehlmann_calc_deco` (called once, or every 10 s during the bottom) | 5 min (1b) | 0.0493 | 0.7902 | first stop of the plan |
-| hwOS | 794b0dc (mirror) | C | deco engine `p2_deco.c`, invoked twice per second as in dive mode | 4 min (a 1.2599, b 0.5050) | 0.0627 | 0.7902 | raised whenever a deeper stop is found |
-| Subsurface | 22804ae | C++ | `plan()` in `core/planner.cpp` | 5 min (1b) | 0.0627 | 0.781 | deepest ceiling during the dive |
+| planner | commit | language | entry point driven | first compartment | water vapour (bar) | initial N₂ fraction | anchor rule | GF evaluated at |
+|---|---|---|---|---|---|---|---|---|
+| dive-deco 6.1.2 | 7f70ce0 | Rust | library `plan` (bottom logged once or every 1 s) | 4 min (a 1.2599, b 0.5050) | 0.0627 | 0.79 | first depth where the ceiling becomes positive; never reset | current depth, truncated to a whole percent; GF_high when not in deco |
+| OSTC4 | 28d8ed2 (mirror) | C | `buehlmann_calc_deco` (tissues and planner every 1 s during the bottom; called once or every 10 s as sensitivity) | 5 min (1b) | 0.0493 | 0.7902 | first stop of the plan | depth of the next stop (stop loop); GF_high within 0.5 m of the surface |
+| hwOS | 794b0dc (mirror) | C | deco engine `p2_deco.c`, invoked twice per second as in dive mode | 4 min (a 1.2599, b 0.5050) | 0.0627 | 0.7902 | raised whenever a deeper stop is found | current depth in whole metres; GF_high within the no-stop limit |
+| Subsurface | 22804ae | C++ | `plan()` in `core/planner.cpp` | 5 min (1b) | 0.0627 | 0.781 | deepest ceiling during the dive | current depth; tolerated pressure interpolated between anchor and surface |
 
 **Table 2.** Violations of each planner against its own GF line on the 720-profile grid. Scored rows use the reference equations with the stated constants and the planner's own anchor; certain verdicts under interval arithmetic. Worst margin: least lower bound of GF line minus required GF.
 
@@ -13,10 +13,12 @@
 |---|---|---|---:|---:|---:|---|---:|
 | dive-deco | driver output, bottom logged once | own constants | 720 | 24 | -0.0264 | D1: sloped GF for every compartment | 0 |
 | dive-deco | driver output, bottom logged every 1 s | own constants | 720 | 372 | -0.1007 | D1 | 0 |
-| OSTC4 | stop table, planner called once | reference coefficients | 720 | 283 | -0.0322 | D3: four 10-s table entries | 2 |
-| OSTC4 | stop table, planner every 10 s | reference coefficients | 720 | 2 | -0.0089 | D3 | 2 |
-| OSTC4 | stop table, planner called once | own constants | 720 | 407 | -0.0423 | D3 | 225 |
-| OSTC4 | stop table, planner every 10 s | own constants | 720 | 182 | -0.0190 | D3 | 225 |
+| OSTC4 | stop table, tissues and planner every 1 s | reference coefficients | 720 | 283 | -0.0322 | D3: four 10-s table entries | 2 |
+| OSTC4 | stop table, tissues and planner every 1 s | own constants | 720 | 407 | -0.0423 | D3 | 225 |
+| OSTC4 (sensitivity) | stop table, planner called once | reference coefficients | 720 | 283 | -0.0322 | D3 | 2 |
+| OSTC4 (sensitivity) | stop table, planner called once | own constants | 720 | 407 | -0.0423 | D3 | 225 |
+| OSTC4 (sensitivity) | stop table, tissues and planner every 10 s | reference coefficients | 720 | 2 | -0.0089 | D3 | 2 |
+| OSTC4 (sensitivity) | stop table, tissues and planner every 10 s | own constants | 720 | 182 | -0.0190 | D3 | 225 |
 | hwOS | displayed schedule | own constants | 719 | 90 | -0.0101 | exact round-up of the ceiling | 57 |
 | hwOS | internal path | own constants | 719 | 179 | -0.0028 | exact round-up of the ceiling | 0 |
 | Subsurface | plan samples | own constants | 720 | 64 | -0.0012 | unrounded final surfacing check | 0 |
@@ -36,7 +38,7 @@ Planner's own state (no reference scoring):
 |---|---:|---:|---:|---|---:|---:|---:|
 | dive-deco, bottom logged every 1 s | 372 | 310 | 62 | 103 / 1698 | 14.0% | 2.298 | 2.298 |
 | dive-deco, bottom logged once | 24 | 15 | 9 | 13 / 79 | 0.4% | 0.602 | 1.014 |
-| OSTC4, planner called once | 283 | 281 | 2 | 41 / 80 | 4.6% | 0.333 | 0.385 |
+| OSTC4, tissues and planner every 1 s | 283 | 281 | 2 | 41 / 80 | 5.3% | 0.333 | 0.385 |
 | OSTC4 + D3, adopted ascent | 15 | 11 | 4 | 1 / 2 | 0.0% | 0.235 | 0.235 |
 | hwOS, displayed (complete plans) | 90 | 90 | 0 | 57.5 / 309 | 1.3% | 0.037 | 0.039 |
 | Subsurface | 64 | 64 | 0 | 5 / 41 | 0.2% | 0.004 | 0.004 |
@@ -45,7 +47,7 @@ Planner's own state (no reference scoring):
 
 | aspect | planner | evidence |
 |---|---|---|
-| coefficient table | OSTC4 (D3) | defect confirmed by a single change: four entries disagree with the table's formula; on the reference coefficients the correction leaves 2 of 283 violations (planner called once); on OSTC4's own constants it gives 225 from 407 (called once) and 225 from 182 (every 10 s) |
+| coefficient table | OSTC4 (D3) | defect confirmed by a single change: four entries disagree with the table's formula; with tissues updated every second as in the firmware, the correction leaves 2 of 283 violations on the reference coefficients (225 of 407 on OSTC4's own constants); with 10-s tissue updates, which the firmware does not use, 2 and 2 |
 | constants | all | convention: first compartment, water vapour, initial nitrogen; reported as sensitivities |
 | partial recomputation | dive-deco (D1) | defect confirmed by a single change: only the leading compartment receives the sloped GF in planning mode |
 | anchor | dive-deco, hwOS, Subsurface | convention: depends on logging granularity, ratchets with deeper stops, or follows the deepest ceiling |

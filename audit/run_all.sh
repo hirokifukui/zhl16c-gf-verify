@@ -47,6 +47,8 @@ done
 SURF_MBAR=1000 STEP_S=1 drv2/target/release/divedeco_driver2 < grid_perm.txt > dd2_1_perm.txt
 
 # 3. OSTC4 harness: original, D3 fix, D3 fix + observation logs (stdout unchanged).
+#    STEP_S=1 updates the tissues and calls the planner every second during the bottom, as the firmware updates its
+#    tissues once a second in dive mode (primary condition); a single call and STEP_S=10 are sensitivity conditions.
 #    The harness restores the zero-initialised global gGF_low_depth_bar at every grid line (RESET_CASE=1, default),
 #    so each line is an independent dive; RESET_CASE=0 reproduces the order dependence for the record.
 H="$PKG/code/ostc4"
@@ -56,6 +58,7 @@ for v in ostc4 ostc4-fix ostc4-obs ostc4-ceil; do
 done
 ./h_ostc4     < "$GRID" > o_single.txt;   STEP_S=10 ./h_ostc4     < "$GRID" > o_step10.txt
 ./h_ostc4-fix < "$GRID" > of_single.txt;  STEP_S=10 ./h_ostc4-fix < "$GRID" > of_step10.txt
+STEP_S=1 ./h_ostc4 < "$GRID" > o_step1.txt & STEP_S=1 ./h_ostc4-fix < "$GRID" > of_step1.txt & wait
 : > obs_stdout.txt; : > obs_trace.txt
 while read -r l; do echo "ROW $l" >> obs_trace.txt; echo "$l" | ./h_ostc4-obs >> obs_stdout.txt 2>> obs_trace.txt; done < "$GRID"
 cmp obs_stdout.txt of_single.txt          # the observation log does not change the schedule
@@ -151,10 +154,10 @@ for k in dd2_single dd2_1 dd3_single dd3_1; do
   echo "score ${k}_nat  $k.txt ANCHOR=native COND=$k"
   echo "score ${k}_t1   $k.txt ANCHOR=native T1=$T1 COND=$k"
 done
-for k in o_single of_single o_step10 of_step10; do echo "score ${k}_nat $k.txt ANCHOR=native COND=$k"; done
+for k in o_single of_single o_step10 of_step10 o_step1 of_step1; do echo "score ${k}_nat $k.txt ANCHOR=native COND=$k"; done
 echo "score o_single_r0perm_nat o_single_r0perm.txt ANCHOR=native COND=o_single_permuted_no_reset"
 echo "score of_single_r0perm_nat of_single_r0perm.txt ANCHOR=native COND=of_single_permuted_no_reset"
-for k in o_single of_single o_step10 of_step10; do echo "score ${k}_own $k.txt ANCHOR=native W=0.0493 FINIT=0.7902 COND=${k}_own_constants"; done
+for k in o_single of_single o_step10 of_step10 o_step1 of_step1; do echo "score ${k}_own $k.txt ANCHOR=native W=0.0493 FINIT=0.7902 COND=${k}_own_constants"; done
 echo "score of_single_W0493 of_single.txt ANCHOR=native W=0.0493 COND=of_single"
 echo "score o_single_W0493 o_single.txt ANCHOR=native W=0.0493 COND=o_single"
 echo "score h605_W0493 harness605.txt ANCHOR=native W=0.0493 COND=harness_reconstructed_ascent"
@@ -199,6 +202,7 @@ pids=()
 imp dd2_1.txt dd2_1_t1 T1=$T1 & pids+=($!)
 imp dd2_single.txt dd2_single_t1 T1=$T1 & pids+=($!)
 imp o_single.txt o_single_nat & pids+=($!)
+imp o_step1.txt o_step1_nat & pids+=($!)
 imp hw_ref_complete.txt hw_own T1=$T1 FINIT=0.7902 & pids+=($!)
 imp ss.txt ss_own FINIT=0.781 & pids+=($!)
 imp adopted605.txt a605_W0493_F7902 W=0.0493 FINIT=0.7902 & pids+=($!)

@@ -14,6 +14,10 @@ ok  of_single.txt: 720 rows, 720 distinct, expected 720
 ok  of_single.txt: no driver error rows
 ok  of_step10.txt: 720 rows, 720 distinct, expected 720
 ok  of_step10.txt: no driver error rows
+ok  o_step1.txt: 720 rows, 720 distinct, expected 720
+ok  o_step1.txt: no driver error rows
+ok  of_step1.txt: 720 rows, 720 distinct, expected 720
+ok  of_step1.txt: no driver error rows
 ok  harness605.txt: 605 rows, 605 distinct, expected 605
 ok  harness605.txt: no driver error rows
 ok  adopted605.txt: 605 rows, 605 distinct, expected 605
@@ -68,6 +72,10 @@ ok  out/o_step10_nat.jsonl: 720 rows, 720 distinct, expected 720
 ok  out/o_step10_nat.jsonl: no scoring errors
 ok  out/of_step10_nat.jsonl: 720 rows, 720 distinct, expected 720
 ok  out/of_step10_nat.jsonl: no scoring errors
+ok  out/o_step1_nat.jsonl: 720 rows, 720 distinct, expected 720
+ok  out/o_step1_nat.jsonl: no scoring errors
+ok  out/of_step1_nat.jsonl: 720 rows, 720 distinct, expected 720
+ok  out/of_step1_nat.jsonl: no scoring errors
 ok  out/o_single_r0perm_nat.jsonl: 720 rows, 720 distinct, expected 720
 ok  out/o_single_r0perm_nat.jsonl: no scoring errors
 ok  out/of_single_r0perm_nat.jsonl: 720 rows, 720 distinct, expected 720
@@ -80,6 +88,10 @@ ok  out/o_step10_own.jsonl: 720 rows, 720 distinct, expected 720
 ok  out/o_step10_own.jsonl: no scoring errors
 ok  out/of_step10_own.jsonl: 720 rows, 720 distinct, expected 720
 ok  out/of_step10_own.jsonl: no scoring errors
+ok  out/o_step1_own.jsonl: 720 rows, 720 distinct, expected 720
+ok  out/o_step1_own.jsonl: no scoring errors
+ok  out/of_step1_own.jsonl: 720 rows, 720 distinct, expected 720
+ok  out/of_step1_own.jsonl: no scoring errors
 ok  out/of_single_W0493.jsonl: 720 rows, 720 distinct, expected 720
 ok  out/of_single_W0493.jsonl: no scoring errors
 ok  out/o_single_W0493.jsonl: 720 rows, 720 distinct, expected 720
@@ -120,6 +132,7 @@ ok  out/: no unlisted score files
 ok  out/impact_dd2_1_t1.jsonl: 372 rows for 372 violating complete schedules
 ok  out/impact_dd2_single_t1.jsonl: 24 rows for 24 violating complete schedules
 ok  out/impact_o_single_nat.jsonl: 283 rows for 283 violating complete schedules
+ok  out/impact_o_step1_nat.jsonl: 283 rows for 283 violating complete schedules
 ok  out/impact_hw_own.jsonl: 90 rows for 90 violating complete schedules
 ok  out/impact_ss_own.jsonl: 64 rows for 64 violating complete schedules
 ok  out/impact_a605_W0493_F7902.jsonl: 15 rows for 15 violating complete schedules

@@ -16,20 +16,20 @@ if len(G) != 720 or len(S6) != 605:
     print(f"BAD grid {len(G)} profiles, adopted605 {len(S6)} profiles"); sys.exit(1)
 
 SCHED = {"dd2_single.txt": G, "dd2_1.txt": G, "dd3_single.txt": G, "dd3_1.txt": G, "o_single.txt": G,
-         "o_step10.txt": G, "of_single.txt": G, "of_step10.txt": G, "harness605.txt": S6, "adopted605.txt": S6,
+         "o_step10.txt": G, "of_single.txt": G, "of_step10.txt": G, "o_step1.txt": G, "of_step1.txt": G, "harness605.txt": S6, "adopted605.txt": S6,
          "hw_out.txt": G, "hw_ref.txt": G, "hw_internal_ref.txt": G, "hw_strict.txt": G, "hw_strict_ref.txt": G,
          "hw_internal_strict_ref.txt": G, "ss.txt": G, "ss_final.txt": G, "ss_init790.txt": G}
 # score file -> profile set (every score file written by step 4 of run_all.sh)
 SCORES = {f"{k}_{m}": G for k in ("dd2_single", "dd2_1", "dd3_single", "dd3_1") for m in ("stop", "nat", "t1")}
-SCORES.update({f"{k}_nat": G for k in ("o_single", "of_single", "o_step10", "of_step10",
+SCORES.update({f"{k}_nat": G for k in ("o_single", "of_single", "o_step10", "of_step10", "o_step1", "of_step1",
                                         "o_single_r0perm", "of_single_r0perm")})
-SCORES.update({f"{k}_own": G for k in ("o_single", "of_single", "o_step10", "of_step10")})
+SCORES.update({f"{k}_own": G for k in ("o_single", "of_single", "o_step10", "of_step10", "o_step1", "of_step1")})
 SCORES.update({"of_single_W0493": G, "o_single_W0493": G, "h605_W0493": S6, "a605_W0493": S6,
                "a605_W0493_F7902": S6})
 SCORES.update({k: G for k in ("hw_nat", "hw_own", "hw_stop", "hw_strict_own", "hw_internal_own",
                               "hw_internal_strict_own", "hw_int_fill_own", "hw_int_fill_lin_own",
                               "ss_nat", "ss_own", "ss_stop", "ss_final_own", "ss_init790_own")})
-IMPACT = ("dd2_1_t1", "dd2_single_t1", "o_single_nat", "hw_own", "ss_own", "a605_W0493_F7902")
+IMPACT = ("dd2_1_t1", "dd2_single_t1", "o_single_nat", "o_step1_nat", "hw_own", "ss_own", "a605_W0493_F7902")
 
 
 def report(ok, text):

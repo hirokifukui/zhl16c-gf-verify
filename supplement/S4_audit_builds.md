@@ -1,6 +1,6 @@
 # Supplementary File S4 — drivers, observation builds and comparison builds
 
-Every planner is built from its pinned commit (S1) by `audit/run_all.sh`. A *driver* feeds the 720 grid lines to the planner's own entry point and prints one schedule per line in the format of S7. An *observation build* adds logging only; its standard output is compared byte for byte with the unmodified build (`cmp` in `run_all.sh`). A *comparison build* changes one code location and nothing else. Comparison builds are reported as what the audit measured, not as patches proposed to the maintainers.
+Every planner is built from its pinned commit (S1) by `audit/run_all.sh`. A *driver* feeds the 720 grid lines to the planner's own entry point and prints one schedule per line in the format of S7. An *observation build* adds logging only; its standard output is compared byte for byte with the unmodified build (`cmp` in `run_all.sh`). A *comparison build* makes one change and nothing else (for hwOS the same conversion at its two occurrences). Comparison builds are reported as what the audit measured, not as patches proposed to the maintainers.
 
 ## dive-deco 6.1.2 (`audit/code/divedeco/`)
 
@@ -13,7 +13,7 @@ The driver records the bottom either once or every 1 s (`dd2_single`, `dd2_1`); 
 
 ## OSTC4 28d8ed2 (`audit/code/ostc4/`)
 
-The harness (`harness.c`, `stub.c`, `stub_headers/`) compiles `buehlmann.c` and `decom.c` unchanged on the host, rebuilds the ascent from the stop table at 10 m/min, and calls the planner either once at the end of the bottom or every 10 s. The stop tables are scored on the common reference coefficients and on OSTC4's own constants (water vapour 0.0493 bar, initial nitrogen 0.7902); the ascent the planner itself adopted is scored on its own constants. The zero-initialised global `gGF_low_depth_bar` is reset at every grid line (`RESET_CASE=1`, default); `RESET_CASE=0` reproduces the order dependence (`results/order_check.txt`).
+The harness (`harness.c`, `stub.c`, `stub_headers/`) compiles `buehlmann.c` and `decom.c` unchanged on the host, rebuilds the ascent from the stop table at 10 m/min, and, during the bottom, updates the tissues and calls the planner every 1 s (`STEP_S=1`, primary condition: the firmware updates its tissues once a second in dive mode, which uses the 1-s exposure table) or every 10 s (`STEP_S=10`, sensitivity: this brings the 10-s table into bottom uptake, which the firmware does not do), or calls the planner once at the end of the bottom (sensitivity). With the corrected table the 1-s and single-call stop tables are identical in all 720 profiles; with the original table they differ in 8 profiles and give the same violation counts. The stop tables are scored on the common reference coefficients and on OSTC4's own constants (water vapour 0.0493 bar, initial nitrogen 0.7902); the ascent the planner itself adopted is scored on its own constants. The zero-initialised global `gGF_low_depth_bar` is reset at every grid line (`RESET_CASE=1`, default); `RESET_CASE=0` reproduces the order dependence (`results/order_check.txt`).
 
 | build | change | purpose |
 |---|---|---|

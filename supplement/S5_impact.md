@@ -17,6 +17,7 @@ Code: `audit/code/reference/impact.py`; summary: `audit/code/analysis/imp_summar
 |---|---:|---:|---:|---|---:|---:|---:|---:|
 | dive-deco, bottom every 1 s (`dd2_1_t1`) | 372 | 310 | 62 | 103 / 1698 | 0.140 | 2.298 | 2.298 | 50 |
 | dive-deco, bottom once (`dd2_single_t1`) | 24 | 15 | 9 | 13 / 79 | 0.004 | 0.602 | 1.014 | 0 |
+| OSTC4, tissues and planner every 1 s (`o_step1_nat`) | 283 | 281 | 2 | 41 / 80 | 0.053 | 0.333 | 0.385 | 0 |
 | OSTC4, planner called once (`o_single_nat`) | 283 | 281 | 2 | 41 / 80 | 0.046 | 0.333 | 0.385 | 0 |
 | OSTC4 + D3, adopted path, own constants (`a605_W0493_F7902`) | 15 | 11 | 4 | 1 / 2 | 0.000 | 0.235 | 0.235 | 0 |
 | hwOS, displayed schedule (`hw_own`) | 90 | 90 | 0 | 57.5 / 309 | 0.013 | 0.037 | 0.039 | 0 |
