@@ -1,7 +1,7 @@
 {
   "title": "zhl16c-gf-verify: code, Lean proofs and data",
   "upload_type": "software",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "language": "eng",
   "creators": [
     {
@@ -29,11 +29,11 @@
   ],
   "related_identifiers": [
     {
-      "identifier": "https://github.com/hirokifukui/zhl16c-gf-verify/tree/v1.0.2",
+      "identifier": "https://github.com/hirokifukui/zhl16c-gf-verify/tree/v1.0.3",
       "relation": "isSupplementTo",
       "resource_type": "software",
       "scheme": "url"
     }
   ],
-  "notes": "Version 1.0.2 adds the size of OSTC4's violations on its own constants with 1-s tissue updates (Table 3, S5), corrects the descriptions of what is computed in interval arithmetic and of the greedy extension (S2, S5), and updates the manuscript after review. Version 1.0.1 added the OSTC4 1-s condition, the paper's primary OSTC4 condition. All earlier outputs are unchanged. The arXiv preprint and the journal article will be linked as related identifiers when their identifiers exist."
+  "notes": "Version 1.0.3 changes presentation only: Figure 2 shows OSTC4 on its own model constants, Figure 4 shows values below zero, Table 3 prints small shares to three decimals, and the manuscript corrects the description of OSTC4's trial ascent, the conformance test's completion status and the build adaptations, and compares displayed and adopted OSTC4 ascents on the same 605 profiles. All outputs are unchanged from 1.0.2. Version 1.0.2 added the size of OSTC4's violations on its own constants; 1.0.1 added the OSTC4 1-s condition. The arXiv preprint and the journal article will be linked as related identifiers when their identifiers exist."
 }

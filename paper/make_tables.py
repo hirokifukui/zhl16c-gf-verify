@@ -70,7 +70,7 @@ for lab, f in (("dive-deco, bottom logged every 1 s", "impact/impact_dd2_1_t1.js
     R = rows(f); rep = [r for r in R if r["outcome"] == "repaired"]
     ex = [r["extra_s"] for r in rep]; frac = [r["extra_s"] / 60 / r["tst_min"] for r in rep if r["tst_min"] > 0]
     nr = len(R) - len(rep)
-    w(f"| {lab} | {len(R)} | {len(rep)} | {nr} | {S.median(ex):g} / {max(ex)} | {100 * max(frac):.1f}% | "
+    w(f"| {lab} | {len(R)} | {len(rep)} | {nr} | {S.median(ex):g} / {max(ex)} | {(f"{100 * max(frac):.1f}" if 100 * max(frac) >= 0.1 else f"{100 * max(frac):.3f}")}% | "
       f"{max(r['gap_fixed_m'] for r in R):.3f} | {max(r['gap_line_m'] for r in R if r['gap_line_m'] is not None):.3f} |")
 w("")
 

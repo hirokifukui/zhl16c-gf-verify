@@ -40,7 +40,7 @@ Planner's own state (no reference scoring):
 | dive-deco, bottom logged once | 24 | 15 | 9 | 13 / 79 | 0.4% | 0.602 | 1.014 |
 | OSTC4, tissues and planner every 1 s, reference coefficients | 283 | 281 | 2 | 41 / 80 | 5.3% | 0.333 | 0.385 |
 | OSTC4, tissues and planner every 1 s, own constants | 407 | 396 | 11 | 58 / 278 | 12.4% | 0.429 | 0.496 |
-| OSTC4 + D3, adopted ascent | 15 | 11 | 4 | 1 / 2 | 0.0% | 0.235 | 0.235 |
+| OSTC4 + D3, adopted ascent | 15 | 11 | 4 | 1 / 2 | 0.019% | 0.235 | 0.235 |
 | hwOS, displayed (complete plans) | 90 | 90 | 0 | 57.5 / 309 | 1.3% | 0.037 | 0.039 |
 | Subsurface | 64 | 64 | 0 | 5 / 41 | 0.2% | 0.004 | 0.004 |
 

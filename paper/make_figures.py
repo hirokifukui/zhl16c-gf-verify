@@ -87,7 +87,7 @@ def fig2():
     cmap = ListedColormap([OK, VIOL, NA])
     skip = incomplete_keys()
     rows = [("dive-deco (1 s logging)", "divedeco/dd2_1_t1.jsonl", "divedeco/dd3_1_t1.jsonl", "D1: all compartments recomputed", ()),
-            ("OSTC4 (tissues and planner every 1 s)", "ostc4/o_step1_nat.jsonl", "ostc4/of_step1_nat.jsonl", "D3: four table entries corrected", ()),
+            ("OSTC4 (1-s updates, OSTC4 model constants)", "ostc4/o_step1_own.jsonl", "ostc4/of_step1_own.jsonl", "D3: four table entries corrected", ()),
             ("hwOS (displayed schedule)", "hwos/hw_own.jsonl", "hwos/hw_strict_own.jsonl", "exact round-up of the ceiling", skip),
             ("Subsurface (plan samples)", "subsurface/ss_own.jsonl", "subsurface/ss_final_own.jsonl", "unrounded final surfacing check", ())]
     fig, axes = plt.subplots(4, 2, figsize=(7.0, 7.6), sharex=True, sharey=True)
@@ -175,7 +175,7 @@ def fig4():
         ax.annotate(f"max {best[0]:.3f} (compartment {best[2]})", (best[1], best[0]), xytext=(8 if right else -8, 2),
                     textcoords="offset points", ha="left" if right else "right", va="bottom", fontsize=6.6)
     ax.set_xlabel("time from leaving the surface (min)"); ax.set_ylabel("largest required GF")
-    ax.set_ylim(0, 1.08); ax.grid(axis="y", color="#e6e6e6", lw=0.6); ax.set_axisbelow(True)
+    ax.set_ylim(-0.25, 1.08); ax.axhline(0, color="#bbbbbb", lw=0.6); ax.grid(axis="y", color="#e6e6e6", lw=0.6); ax.set_axisbelow(True)
     for s in ("top", "right"): ax.spines[s].set_visible(False)
     ax.legend(frameon=False, loc="upper left", bbox_to_anchor=(0.2, 0.86), fontsize=7)
     save(fig, "fig4_nedu")

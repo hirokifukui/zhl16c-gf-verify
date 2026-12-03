@@ -112,6 +112,10 @@ c("impact OSTC4 own", f"on OSTC4's own constants {len(rep)} of {len(R)}, median 
 gmax = {k: max(r['gap_fixed_m'] for r in imp(f'impact/impact_{k}.jsonl')[0]) for k in ('dd2_1_t1', 'o_step1_own', 'hw_own', 'ss_own')}
 c("largest gap range", f"ranged from {1000 * min(gmax.values()):.0f} mm to {max(gmax.values()):.2f} m" if min(gmax, key=gmax.get) == 'ss_own' and max(gmax, key=gmax.get) == 'dd2_1_t1' else "MISMATCH")
 c("largest gap range, highlight", f"the largest gaps ran from {1000 * min(gmax.values()):.0f} mm to {max(gmax.values()):.1f} m")
+_k = lambda r: (r["depth"], r["bt"], tuple(r["gf"]))
+_D = {_k(r): r["verdict"] for r in rows("ostc4/of_step1_own.jsonl")}; _A = {_k(r): r["verdict"] for r in rows("ostc4/a605_W0493_F7902.jsonl")}
+_dv = sum(_D[x] == "violate" for x in _A); _av = sum(_A[x] == "violate" for x in _A); _both = sum(_D[x] == "violate" and _A[x] == "violate" for x in _A)
+c("OSTC4 605 cross", f"On the {len(_A)} profiles with a continuous adopted ascent after correction, {_dv} violated when the displayed stop table was followed at 10 m/min and {_av} along the planner's adopted ascent; {_both} violated on both")
 bad_d3 = [l for l in open(P("d3_static_orig.txt")) if l.startswith("BAD")]
 words = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five"}
 c("D3 static", f"{words.get(len(bad_d3), str(len(bad_d3)))} in the 10-s tables differ" if bad_d3 and all("10_seconds" in l for l in bad_d3) else "MISMATCH")
