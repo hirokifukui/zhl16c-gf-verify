@@ -1,7 +1,7 @@
 {
   "title": "zhl16c-gf-verify: code, Lean proofs and data",
   "upload_type": "software",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "language": "eng",
   "creators": [
     {
@@ -29,11 +29,11 @@
   ],
   "related_identifiers": [
     {
-      "identifier": "https://github.com/hirokifukui/zhl16c-gf-verify/tree/v1.0.1",
+      "identifier": "https://github.com/hirokifukui/zhl16c-gf-verify/tree/v1.0.2",
       "relation": "isSupplementTo",
       "resource_type": "software",
       "scheme": "url"
     }
   ],
-  "notes": "Version 1.0.1 adds the OSTC4 condition in which the tissues are updated and the planner is called every second during the bottom, as the firmware updates its tissues once a second in dive mode; it is the paper's primary OSTC4 condition. Tables, figures, supplement and manuscript are updated accordingly; all outputs of 1.0.0 are unchanged. The arXiv preprint and the journal article will be linked as related identifiers when their identifiers exist."
+  "notes": "Version 1.0.2 adds the size of OSTC4's violations on its own constants with 1-s tissue updates (Table 3, S5), corrects the descriptions of what is computed in interval arithmetic and of the greedy extension (S2, S5), and updates the manuscript after review. Version 1.0.1 added the OSTC4 1-s condition, the paper's primary OSTC4 condition. All earlier outputs are unchanged. The arXiv preprint and the journal article will be linked as related identifiers when their identifiers exist."
 }

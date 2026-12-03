@@ -18,7 +18,8 @@ Audit result: all 110 declarations listed in `Audit.lean` were printed once each
 | Premises of the departure rule in DecoTengu's runs; every continuation of the last log interval (S3 items 13–14) | interval arithmetic and DecoTengu's own model | S3 items 13–14 |
 | Least H for given L, infeasibility when a u = 0 endpoint needs more than L | elementary consequence of the line above | S3 |
 | Counterexample: both endpoints comply, interior violates; least GF_high outside the rate condition; curved boundary (2.2) | interval arithmetic | S3 items 1–2 |
-| Every number scored for schedules, tables and figures | interval arithmetic in `maxgf.py` (same formulas as the Lean definitions; outward rounding) | S3, S4 |
+| Every verdict (comply, violate) and certified GF scored for schedules, tables and figures | interval arithmetic in `maxgf.py` (same formulas as the Lean definitions; outward rounding) | S3, S4 |
+| Size of a violation: extra stop time and ceiling distances (Table 3, S5) | floating-point estimates in `impact.py`; the repaired schedule's verdict is again decided in interval arithmetic | S5 |
 
 The Lean statements concern real numbers. `maxgf.py` evaluates the same Schreiner solution, required GF ρ and endpoint weights with outward-rounded intervals, and decides a verdict only when the whole enclosure lies on one side; it is checked by `test_maxgf.py` (S3), not proved.
 

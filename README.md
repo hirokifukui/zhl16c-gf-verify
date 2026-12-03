@@ -32,7 +32,7 @@ ZHL-16C coefficient set 1b, N₂ fraction 0.79, water vapour 0.0627 bar, surface
 
 ## Citation
 
-See `CITATION.cff`. Please cite the paper and this archive: https://doi.org/10.5281/zenodo.24768199 (Zenodo, version 1.0.1; all versions: https://doi.org/10.5281/zenodo.24740273).
+See `CITATION.cff`. Please cite the paper and this archive: https://doi.org/10.5281/zenodo.24769480 (Zenodo, version 1.0.2; all versions: https://doi.org/10.5281/zenodo.24740273).
 
 ## Licence
 

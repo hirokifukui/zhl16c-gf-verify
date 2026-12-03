@@ -65,7 +65,7 @@ w("**Table 3.** Size of the violations. Repaired: the greedily extended schedule
 w("| series | violations | repaired | not repairable by extending existing stops | extra stop time, median / max (s) | max share of stop time | ceiling distance, GF frozen (m) | ceiling distance, GF line (m) |")
 w("|---|---:|---:|---:|---|---:|---:|---:|")
 for lab, f in (("dive-deco, bottom logged every 1 s", "impact/impact_dd2_1_t1.jsonl"), ("dive-deco, bottom logged once", "impact/impact_dd2_single_t1.jsonl"),
-               ("OSTC4, tissues and planner every 1 s", "impact/impact_o_step1_nat.jsonl"), ("OSTC4 + D3, adopted ascent", "impact/impact_a605_W0493_F7902.jsonl"),
+               ("OSTC4, tissues and planner every 1 s, reference coefficients", "impact/impact_o_step1_nat.jsonl"), ("OSTC4, tissues and planner every 1 s, own constants", "impact/impact_o_step1_own.jsonl"), ("OSTC4 + D3, adopted ascent", "impact/impact_a605_W0493_F7902.jsonl"),
                ("hwOS, displayed (complete plans)", "impact/impact_hw_own.jsonl"), ("Subsurface", "impact/impact_ss_own.jsonl")):
     R = rows(f); rep = [r for r in R if r["outcome"] == "repaired"]
     ex = [r["extra_s"] for r in rep]; frac = [r["extra_s"] / 60 / r["tst_min"] for r in rep if r["tst_min"] > 0]

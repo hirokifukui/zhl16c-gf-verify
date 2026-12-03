@@ -29,7 +29,7 @@ SCORES.update({"of_single_W0493": G, "o_single_W0493": G, "h605_W0493": S6, "a60
 SCORES.update({k: G for k in ("hw_nat", "hw_own", "hw_stop", "hw_strict_own", "hw_internal_own",
                               "hw_internal_strict_own", "hw_int_fill_own", "hw_int_fill_lin_own",
                               "ss_nat", "ss_own", "ss_stop", "ss_final_own", "ss_init790_own")})
-IMPACT = ("dd2_1_t1", "dd2_single_t1", "o_single_nat", "o_step1_nat", "hw_own", "ss_own", "a605_W0493_F7902")
+IMPACT = ("dd2_1_t1", "dd2_single_t1", "o_single_nat", "o_step1_nat", "o_step1_own", "hw_own", "ss_own", "a605_W0493_F7902")
 
 
 def report(ok, text):

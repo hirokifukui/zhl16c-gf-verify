@@ -39,7 +39,7 @@ def fig1():
     box(69, 20, 14, 14, "Verdict", "comply /\nviolate /\nundetermined")
     box(86, 20, 13, 14, "Impact", "extra stop time,\nceiling distance")
     box(1, 1, 17, 14, "Observation build", "logging only;\nschedules unchanged")
-    box(23, 1, 17, 14, "Comparison build", "one code location\nchanged")
+    box(23, 1, 17, 14, "Comparison build", "one comparison\nchange")
     box(45, 1, 19, 14, "Cause", "violations before\nand after the change")
     box(69, 1, 30, 14, "Conformance test", "expected profile set, format and\ncompleteness checks; exit 0 only\nfor a complete, compliant grid")
     for a, b in ((18.8, 23), (40.8, 45), (64.8, 69), (83.8, 86)):
@@ -113,7 +113,7 @@ def fig2():
                loc="lower center", ncol=3, frameon=False, bbox_to_anchor=(0.5, -0.01))
     fig.tight_layout(rect=(0, 0.03, 1, 0.97))
     fig.text(axes[0, 0].get_position().x0, 0.985, "ORIGINAL", fontsize=7, color=TXT2, weight="bold")
-    fig.text(axes[0, 1].get_position().x0, 0.985, "COMPARISON BUILD (one code location changed)", fontsize=7, color=TXT2, weight="bold")
+    fig.text(axes[0, 1].get_position().x0, 0.985, "COMPARISON BUILD (one comparison change)", fontsize=7, color=TXT2, weight="bold")
     save(fig, "fig2_grid")
 
 

@@ -133,6 +133,7 @@ ok  out/impact_dd2_1_t1.jsonl: 372 rows for 372 violating complete schedules
 ok  out/impact_dd2_single_t1.jsonl: 24 rows for 24 violating complete schedules
 ok  out/impact_o_single_nat.jsonl: 283 rows for 283 violating complete schedules
 ok  out/impact_o_step1_nat.jsonl: 283 rows for 283 violating complete schedules
+ok  out/impact_o_step1_own.jsonl: 407 rows for 407 violating complete schedules
 ok  out/impact_hw_own.jsonl: 90 rows for 90 violating complete schedules
 ok  out/impact_ss_own.jsonl: 64 rows for 64 violating complete schedules
 ok  out/impact_a605_W0493_F7902.jsonl: 15 rows for 15 violating complete schedules
