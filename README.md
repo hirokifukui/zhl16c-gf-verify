@@ -1,6 +1,8 @@
 # zhl16c-gf-verify — code, Lean proofs and data
 
-Companion archive for the paper by Hiroki Fukui (2026), *Do dive planners keep their own gradient factors? An audit of four open-source decompression codes with Lean-proved endpoint theorems*.
+[![arXiv](https://img.shields.io/badge/arXiv-2612.05016-b31b1b.svg)](https://arxiv.org/abs/2612.05016) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24740273.svg)](https://doi.org/10.5281/zenodo.24740273)
+
+Companion archive for the paper by Hiroki Fukui (2026), *Do dive planners keep their own gradient factors? An audit of four open-source decompression codes with Lean-proved endpoint theorems*. Preprint: [arXiv:2612.05016](https://arxiv.org/abs/2612.05016).
 
 The paper fixes a reference model — Bühlmann ZHL-16C with gradient factors (GF) — together with a scorer whose verdicts are backed by Lean proofs and interval arithmetic, and uses it to audit open-source decompression planners against their own GF settings: where a planner's schedule leaves its GF line, which line of code causes it, and what changes when that line is changed. This archive contains everything behind the paper's numbers, tables and figures.
 
