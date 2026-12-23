@@ -4,6 +4,8 @@
 
 Companion archive for the paper by Hiroki Fukui (2026), *Do dive planners keep their own gradient factors? An audit of four open-source decompression codes with Lean-proved endpoint theorems*. Preprint: [arXiv:2612.05016](https://arxiv.org/abs/2612.05016).
 
+See also [zhl16c-rattle](https://github.com/hirokifukui/zhl16c-rattle), a later and separate repository: a no-decompression limit verified in Rattle, with a machine-checked proof that two of the 16 entries in OSTC4's 10 s nitrogen table are wrong. It is not part of the paper.
+
 The paper fixes a reference model — Bühlmann ZHL-16C with gradient factors (GF) — together with a scorer whose verdicts are backed by Lean proofs and interval arithmetic, and uses it to audit open-source decompression planners against their own GF settings: where a planner's schedule leaves its GF line, which line of code causes it, and what changes when that line is changed. This archive contains everything behind the paper's numbers, tables and figures.
 
 - **`audit/`** — the audit of four open-source planners at pinned commits (dive-deco, OSTC4, hwOS, Subsurface): drivers that run each planner on a 720-profile grid, observation builds that log the planner's own internal state, comparison builds that change one line at a time, the scoring and impact analyses, a conformance test that any planner can be checked with, and the committed outputs. `audit/run_all.sh` rebuilds dive-deco, OSTC4 and hwOS from their pinned commits and recomputes every score and analysis; Subsurface is rebuilt only with `WITH_SUBSURFACE=1` (by default its saved schedules are reused). See `audit/README.md`.
